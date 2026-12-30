@@ -622,8 +622,8 @@ void muse_text_sentence_case(char *s)
         }
         if (upper) {
             /* as it is */
-        } else if (word_is(w, n, "MUSE")) {
-            memcpy(w, "Muse", 4);
+        } else if (word_is(w, n, "SERVICE")) {
+            memcpy(w, "Service", 7);
         } else if (word_is(w, n, "WI-FI")) {
             memcpy(w, "Wi-Fi", 5);
         } else {

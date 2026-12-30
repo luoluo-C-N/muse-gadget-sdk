@@ -562,7 +562,7 @@ static void read_face(float now)
     f.confirm = confirm;   /* it arms once a presented frame shows it (ui_task); a frame that drops it (the passkey
                             * replaced it on the card) disarms it as its refresh starts (card_leaves_panel) */
     if (confirm) {
-        strlcpy(f.pair_title, "Pair with Muse app", sizeof(f.pair_title));
+        strlcpy(f.pair_title, "Pair with companion app", sizeof(f.pair_title));
         if (muse_board->touch_talk || !muse_board->audio_init) {
             strlcpy(f.pair_code, "Tap screen", sizeof(f.pair_code));
             strlcpy(f.pair_hint, "Tap to confirm pairing", sizeof(f.pair_hint));

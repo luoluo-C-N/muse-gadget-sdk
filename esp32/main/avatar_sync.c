@@ -1012,7 +1012,7 @@ static void worker_task(void *arg) {
         if (jobs & JOB_REFRESH) next = 0;
         if (online && !connected) { next = 0; atomic_fetch_or(&s_jobs, JOB_BINDING); }
         connected = online;
-        if (!s_have_binding) atomic_store(&s_status, "Waiting for Muse");
+        if (!s_have_binding) atomic_store(&s_status, "Waiting for service");
         if (s_have_binding && online && !muse_state_asleep() &&
             (esp_timer_get_time() >= next || (jobs & JOB_REFRESH)) && begin_refresh(&next)) {
             atomic_store(&s_status, "Updating");

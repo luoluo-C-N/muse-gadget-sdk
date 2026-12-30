@@ -799,7 +799,7 @@ static float s_level;
 static int s_shown_state = -1;
 static const char *s_shown_name;
 #if CONFIG_MUSE_GADGET_BLE_STANDALONE
-static const char *s_idle_name = "Open Muse app";   /* idle's label: set by the BLE client's state */
+static const char *s_idle_name = "Open companion app";   /* idle's label: set by the BLE client's state */
 #else
 static const char *s_idle_name = "Ready";   /* idle's label: set by the Wi-Fi and Muse connection states */
 #endif
@@ -3799,7 +3799,7 @@ static void build_overlays(void)
     lv_obj_set_width(s_notify_title, lv_pct(100));
     lv_label_set_long_mode(s_notify_title, LV_LABEL_LONG_MODE_WRAP);
     lv_obj_remove_flag(s_notify_title, LV_OBJ_FLAG_CLICKABLE);
-    lv_label_set_text(s_notify_title, "MUSE NOTIFICATION");
+    lv_label_set_text(s_notify_title, "NOTIFICATION");
 
     s_notify_msg = make_label(s_notify_card, font_pick(&lv_font_montserrat_20, FONT_COMPACT), COLOR_LIT);
     lv_obj_set_width(s_notify_msg, lv_pct(100));
@@ -4155,7 +4155,7 @@ static void update_chrome(float now)
         } else if (h.state != MUSE_CHAT_TESTING) {
             s_vm_unreachable = false;
         }
-        if (s_vm_unreachable) s_idle_name = "Can't reach Muse";
+        if (s_vm_unreachable) s_idle_name = "Can't reach service";
     } else {
         s_vm_unreachable = false;
     }
@@ -4170,7 +4170,7 @@ static void update_chrome(float now)
      */
     mg_link_t link = mg_ble_link();
     static const char *const LINK_LABEL[] = {
-        [MG_LINK_NEVER] = "Open Muse app",       /* nobody has set it up */
+        [MG_LINK_NEVER] = "Open companion app",       /* nobody has set it up */
         [MG_LINK_DISCONNECTED] = "Disconnected",
         [MG_LINK_CONNECTING] = "Connecting",     /* a link, but no client session yet */
         [MG_LINK_SESSION] = "App connected",     /* push-to-talk off */
@@ -4218,7 +4218,7 @@ static void update_chrome(float now)
     if (muse_call_active()) shown = "";   /* the call's pill has its place */
 #endif
 #if LV_USE_SNAPSHOT
-    if (!paired && s_bench_demo) shown = "MuseGadget-DEMO";
+    if (!paired && s_bench_demo) shown = "Gadget-DEMO";
 #endif
     snprintf(s_name, sizeof s_name, "%s", shown);
     fit_name();
@@ -4355,7 +4355,7 @@ static void update_chrome(float now)
             strlcpy(hint, s_small ? "Enter on phone" : "Enter it on your phone", sizeof(hint));
         }
         set_pair_ok(ok ? PAIR_OK_SETUP : PAIR_OK_NONE);
-        const char *title = confirm ? (s_small ? "Muse app" : "Pair with Muse") : "Pairing code";
+        const char *title = confirm ? (s_small ? "Companion app" : "Pair with companion app") : "Pairing code";
         const char *shown = muse_lang_menu(code), *shown_hint = muse_lang_menu(hint);
         if (strcmp(shown, lv_label_get_text(s_pair_code)) != 0 || strcmp(shown_hint, lv_label_get_text(s_pair_hint)) != 0) {
             lv_label_set_text(s_pair_code, shown);
@@ -4422,7 +4422,7 @@ static void update_chrome(float now)
     if (s_speaker && spk == lv_obj_has_flag(s_speaker, LV_OBJ_FLAG_HIDDEN)) {
         lv_obj_set_flag(s_speaker, LV_OBJ_FLAG_HIDDEN, !spk);
     }
-    /* Unpaired, a press only says "SET UP MUSE FIRST", so the mic goes too.
+    /* Unpaired, a press only says "SERVICE NOT SET UP", so the mic goes too.
      * While a reply's layout is up it decides; that's only ever paired. A
      * microphone without a speaker (mic_init) still talks. */
     bool mic = talks && (muse_board->audio_init || muse_board->mic_init);
@@ -4445,7 +4445,7 @@ static void update_chrome(float now)
         };
 #if CONFIG_MUSE_GADGET_BLE_STANDALONE
         static const char *const HOME_LINK[] = {
-            [MG_LINK_NEVER] = "Open Muse app",
+            [MG_LINK_NEVER] = "Open companion app",
             [MG_LINK_DISCONNECTED] = "Disconnected",
             [MG_LINK_CONNECTING] = "Connecting",
             [MG_LINK_SESSION] = "App connected",
@@ -4453,10 +4453,10 @@ static void update_chrome(float now)
         };
         hs.link = HOME_LINK[link];
 #else
-        hs.link = w.state == MUSE_WIFI_CONNECTED ? (paired ? NULL : "Set up Muse") : s_idle_name;
+        hs.link = w.state == MUSE_WIFI_CONNECTED ? (paired ? NULL : "Set up service") : s_idle_name;
 #endif
 #if LV_USE_SNAPSHOT
-        if (!paired && s_bench_demo) hs.name = "MuseGadget-DEMO";
+        if (!paired && s_bench_demo) hs.name = "Gadget-DEMO";
 #endif
         muse_home_tick(&hs);
     }
@@ -4630,7 +4630,7 @@ static void update_status(muse_mode_t mode, float now)
         }
         if (s_small) {
             /* The compact cell's 1 px letter gap, unless it would make the
-             * label wider than the screen ("Can't reach Muse" on 135 px). */
+             * label wider than the screen ("Can't reach service" on 135 px). */
             lv_point_t sz;
             lv_text_get_size(&sz, shown, font, 1, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
             lv_obj_set_style_text_letter_space(s_state_lbl, sz.x <= s_w ? 1 : 0, 0);
@@ -5938,7 +5938,7 @@ bool muse_ui_notify_show(const char *title, const char *message, int duration_s)
         return false;
     }
     xSemaphoreTake(s_image_mutex, portMAX_DELAY);
-    clean_notify_text(s_notify_title_buf, sizeof(s_notify_title_buf), title, "MUSE NOTIFICATION");
+    clean_notify_text(s_notify_title_buf, sizeof(s_notify_title_buf), title, "NOTIFICATION");
     clean_notify_text(s_notify_msg_buf, sizeof(s_notify_msg_buf), message, "");
     if (!s_notify_msg_buf[0]) {
         xSemaphoreGive(s_image_mutex);

@@ -40,7 +40,7 @@ import android.view.Surface;
  * frame only when something on it changes.
  */
 public final class UiCaptureService extends Service {
-    private static final String TAG = "MuseCam";
+    private static final String TAG = "GadgetCam";
     static final String EXTRA_CODE = "code", EXTRA_DATA = "data", EXTRA_GEN = "gen";
     private static final String CHANNEL = "mirror";
 
@@ -96,7 +96,7 @@ public final class UiCaptureService extends Service {
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Screen mirroring", NotificationManager.IMPORTANCE_LOW));
         Notification n = new Notification.Builder(this, CHANNEL)
                 .setContentTitle("Mirroring to your gadget")
-                .setContentText("Muse Gadgets Test is streaming part of your screen")
+                .setContentText("Gadget Test is streaming part of your screen")
                 .setSmallIcon(android.R.drawable.ic_menu_view)
                 .setOngoing(true)
                 .build();

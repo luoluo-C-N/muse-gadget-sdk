@@ -120,7 +120,7 @@ static void press(void)
         puffs();   /* from where the squash leaves the neck */
         ui_set_text(caption, P_TEXT, "Tap to sit");
     } else if (r == ERR_BUSY) {
-        ui_set_text(caption, P_TEXT, "Shh, Muse is talking");
+        ui_set_text(caption, P_TEXT, "Shh, the service is talking");
     }
 }
 

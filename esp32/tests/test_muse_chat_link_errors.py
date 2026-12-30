@@ -1054,7 +1054,7 @@ static void widget_references(void) {
     now+=20000000; pump(); assert(s_turn.phase==T_IDLE);
 
     /* 6. Standalone widget-only reply settles quietly at ~SETTLE_US (3 s) with EV_DONE,
-     * no caption, and no NO REPLY FROM MUSE; truly empty "" still fails at 60 s. */
+     * no caption, and no NO REPLY FROM SERVICE; truly empty "" still fails at 60 s. */
     now = 1000000;
     begin(); release(); note_ack();
     final("w6","note","[[hatch_widget:only-1]]");
@@ -1072,7 +1072,7 @@ static void widget_references(void) {
     pump();
     now = s_turn.t_end + REPLY_TIMEOUT_US + 1;
     pump();
-    assert(s_turn.phase==T_IDLE && !strcmp(s_turn.error, "NO REPLY FROM MUSE"));
+    assert(s_turn.phase==T_IDLE && !strcmp(s_turn.error, "NO REPLY FROM SERVICE"));
     assert(muse_chat_turn_event(text,sizeof(text))==MUSE_CHAT_EV_SENT);
     assert(muse_chat_turn_event(text,sizeof(text))==MUSE_CHAT_EV_ERROR);
 
@@ -1134,7 +1134,7 @@ static void widget_references(void) {
     assert(s_turn.phase==T_IDLE && !s_turn.error[0]);
 
     /* 12. Reply emptied with "", then a widget-only done for the same message: s_gone clears
-     * widgets too, so the turn stays waiting and fails with NO REPLY FROM MUSE at 60 s. */
+     * widgets too, so the turn stays waiting and fails with NO REPLY FROM SERVICE at 60 s. */
     now = 1000000;
     begin(); release(); note_ack();
     final("p3","note","");
@@ -1143,7 +1143,7 @@ static void widget_references(void) {
     assert(s_turn.phase==T_REPLY && !s_turn.replied && !s_turn.quiet && !s_turn.text[0]);
     now = s_turn.t_end + REPLY_TIMEOUT_US + 1;
     pump();
-    assert(s_turn.phase==T_IDLE && !strcmp(s_turn.error, "NO REPLY FROM MUSE"));
+    assert(s_turn.phase==T_IDLE && !strcmp(s_turn.error, "NO REPLY FROM SERVICE"));
 
     /* 13. Pre-ACK foreign live done followed by its parentless widget-only row: coalescing
      * preserves the waiting foreign parent so "Wrong answer" is rejected at ACK. */

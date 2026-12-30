@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Builds Muse Gadgets Test from the command line: the Xcode project, unsigned,
+# Builds Gadget Test from the command line: the Xcode project, unsigned,
 # then signed with your own Apple development certificate and a profile Xcode
 # has downloaded for it (signing.py; a free Personal Team works), and
 # optionally installed. Xcode itself needs none of this: open

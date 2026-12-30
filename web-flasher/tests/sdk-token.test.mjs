@@ -507,8 +507,8 @@ test("an answer is told at once and stands: a write failing after it changes not
   await sleep(350);   // past the deadline
   assert.equal(heard.stuck.length, 2);
   const notice = heard.stuck[1];
-  assert.equal(notice.message, "The gadget stored your token, but the serial port is stuck. Unplug the gadget to release it, then plug it back in and set it up in the Muse app.");
-  ja(() => assert.equal(notice.message, "実機にトークンは保存されましたが、シリアルポートが止まっています。実機のUSBを抜いてポートを解放し、挿し直してからMuseアプリでセットアップしてください。"));
+  assert.equal(notice.message, "The gadget stored your token, but the serial port is stuck. Unplug the gadget to release it, then plug it back in and set it up in the companion app.");
+  ja(() => assert.equal(notice.message, "実機にトークンは保存されましたが、シリアルポートが止まっています。実機のUSBを抜いてポートを解放し、挿し直してからコンパニオンアプリでセットアップしてください。"));
   assert.equal(stuckSettled, false);
   assert.equal(stuck.closes, 0, "the stuck write keeps the port");
   finishWrite();

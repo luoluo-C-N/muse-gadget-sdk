@@ -51,7 +51,7 @@ final class AppScreen: UIView, UITabBarDelegate {
         }
 
         /* App bar */
-        title.text = "Muse Gadgets Test"
+        title.text = "Gadget Test"
         title.font = .systemFont(ofSize: 22, weight: .semibold)
         title.textColor = Theme.text
         title.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)

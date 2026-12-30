@@ -38,7 +38,7 @@ extern "C" {
 /* Starts the motor, the accelerometer, the LEDs and their task and console words (mg_app.c, after the eyes,
  * keys and audio; not in SAFE mode). */
 void aitoy_motion_start(void);
-/* Registers sensors.read with the Muse command table (mg_cmd); after mg_app_start's BLE start. */
+/* Registers sensors.read with the command table (mg_cmd); after mg_app_start's BLE start. */
 void aitoy_motion_cmd_start(void);
 
 /* ---- sensors.read ------------------------------------------------------------

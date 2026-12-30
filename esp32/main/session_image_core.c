@@ -142,10 +142,10 @@ void simg_on_chat_status(simg_run_t *r, int status, int64_t now)
         /* It waited 10 s for the session (asked for at once) and none came. */
         fail(r, SIMG_NOT_CONNECTED);
     } else if (status < 0) {
-        fail(r, "the connection to Muse dropped (is the Muse app open on the phone?)");
+        fail(r, "the connection to the service dropped (is the companion app open on the phone?)");
     } else if (status < 200 || status > 299) {
         char why[64];
-        snprintf(why, sizeof(why), "Muse didn't take the request (HTTP %d)", status);
+        snprintf(why, sizeof(why), "Service didn't take the request (HTTP %d)", status);
         fail(r, why);
     }
 }
@@ -188,7 +188,7 @@ void simg_tick(simg_run_t *r, int64_t now)
 {
     if (r->state == SIMG_ASKING && now - r->press_us >= (int64_t)SIMG_ASK_TIMEOUT_MS * 1000) {
         char why[64];
-        snprintf(why, sizeof(why), "Muse sent no picture in %d s", SIMG_ASK_TIMEOUT_MS / 1000);
+        snprintf(why, sizeof(why), "Service sent no picture in %d s", SIMG_ASK_TIMEOUT_MS / 1000);
         fail(r, why);
     } else if (r->state == SIMG_SHOWING && r->duration_ms
                && now - r->drawn_us >= (int64_t)r->duration_ms * 1000) {
@@ -210,13 +210,13 @@ void simg_status_text(const simg_run_t *r, int64_t now, char *out, size_t cap)
 {
     switch (r->state) {
     case SIMG_IDLE:
-        snprintf(out, cap, "Asks Muse to make a picture and show it here for 5 s.");
+        snprintf(out, cap, "Asks the service to make a picture and show it here for 5 s.");
         break;
     case SIMG_ASKING:
-        snprintf(out, cap, "Asking Muse... %d s", (int)((now - r->press_us) / 1000000));
+        snprintf(out, cap, "Asking service... %d s", (int)((now - r->press_us) / 1000000));
         break;
     case SIMG_FETCHING:
-        snprintf(out, cap, "Muse sent a picture. Loading...");
+        snprintf(out, cap, "Service sent a picture. Loading...");
         break;
     case SIMG_SHOWING:
         if (r->duration_ms) {
@@ -232,7 +232,7 @@ void simg_status_text(const simg_run_t *r, int64_t now, char *out, size_t cap)
             snprintf(out, cap, "Shown %d s: %dx%d, %d KB, on screen %d.%d s after the press.", r->duration_ms / 1000,
                      r->width, r->height, kb, t / 10, t % 10);
         } else {
-            snprintf(out, cap, "Muse showed a picture: %dx%d, %d KB.", r->width, r->height, kb);
+            snprintf(out, cap, "Service showed a picture: %dx%d, %d KB.", r->width, r->height, kb);
         }
         break;
     }

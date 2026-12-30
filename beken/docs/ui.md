@@ -71,8 +71,8 @@ the glyphs Material Icons (Apache-2.0), subset into 4-bit masks:
 | State | Left eye | Right eye | Ends |
 |---|---|---|---|
 | `BOOT` | eyes open from a line, a blink; no status line | same | 1.4 s, then home |
-| `NOT_SET_UP` | idle eye that glances at the name | "Add in Muse app" over `AIT1-XXXXXX` | the link |
-| `PAIR_CONFIRM` | "Pair with Muse?" | link glyph in a disc, "Press S3 to pair" (a re-setup) or "Press any key to pair" (a first setup) | the protocol |
+| `NOT_SET_UP` | idle eye that glances at the name | "Add in companion app" over `AIT1-XXXXXX` | the link |
+| `PAIR_CONFIRM` | "Pair with companion app?" | link glyph in a disc, "Press S3 to pair" (a re-setup) or "Press any key to pair" (a first setup) | the protocol |
 | `PAIRED` | same | green disc and check, "Paired" | 2 s, then home |
 | `CONNECTING` | idle eyes that look around (set up, no app ready) | same | the link |
 | `IDLE` | slow blinks, an occasional glance | same | the protocol |

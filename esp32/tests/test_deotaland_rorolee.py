@@ -139,13 +139,13 @@ static void show(view_t view) {
 int main(void) {
     board.aux_button = "vol-"; board.wake_button = "boot";
     show(VIEW_POWER);
-    assert(strcmp(page, "Turn Muse off?\n\nPress the boot button to turn it back on.") == 0);
+    assert(strcmp(page, "Turn gadget off?\n\nPress the boot button to turn it back on.") == 0);
     board.wake_button = NULL;
     show(VIEW_POWER);
-    assert(strcmp(page, "Turn Muse off?\n\nPress the vol- button to turn it back on.") == 0);
+    assert(strcmp(page, "Turn gadget off?\n\nPress the vol- button to turn it back on.") == 0);
     board.keyboard = true;
     show(VIEW_POWER);
-    assert(strcmp(page, "Turn Muse off?\n\nPress the GO button to turn it back on.") == 0);
+    assert(strcmp(page, "Turn gadget off?\n\nPress the GO button to turn it back on.") == 0);
     return 0;
 }
 '''

@@ -442,7 +442,7 @@ static bool turn_start(bool typed, bool has_node)
 	C.turns++;
 	C.start_at = C.last_event_at = now();
 	if (!has_node || !ensure_sub()) {
-		turn_fail("CAN'T REACH MUSE");
+		turn_fail("CAN'T REACH SERVICE");
 		return false;
 	}
 	return true;
@@ -468,11 +468,11 @@ bool mgch_note_begin(void)
 		if (id) {
 			C.ops.cancel(C.ops.ctx, id);
 		}
-		turn_fail("CAN'T REACH MUSE");
+		turn_fail("CAN'T REACH SERVICE");
 		return false;
 	}
 	if (!C.ops.send(C.ops.ctx, id, head, hl, false)) {
-		turn_fail("CAN'T REACH MUSE");
+		turn_fail("CAN'T REACH SERVICE");
 		return false;
 	}
 	C.body_sent = (uint32_t)hl;
@@ -519,7 +519,7 @@ bool mgch_note_audio(const int16_t *pcm, size_t n)
 		p += take;
 		bytes -= take;
 		if (C.part_len == MGCH_PART_RAW && !send_part(false)) {
-			turn_fail("CAN'T REACH MUSE");
+			turn_fail("CAN'T REACH SERVICE");
 			return false;
 		}
 	}
@@ -541,7 +541,7 @@ void mgch_note_end(bool keep)
 		return;
 	}
 	if (!send_part(true)) {
-		turn_fail("CAN'T REACH MUSE");
+		turn_fail("CAN'T REACH SERVICE");
 		return;
 	}
 	C.chat_end_sent = true;
@@ -579,7 +579,7 @@ bool mgch_text(const char *text)
 		if (id) {
 			C.ops.cancel(C.ops.ctx, id);
 		}
-		turn_fail("CAN'T REACH MUSE");
+		turn_fail("CAN'T REACH SERVICE");
 		return false;
 	}
 	C.body_sent = (uint32_t)len;
@@ -1138,7 +1138,7 @@ void mgch_on_frame(int64_t id, int status, const uint8_t *data, size_t len, bool
 			stream_free(&C.sub);
 		}
 		if (C.phase != P_IDLE) {
-			turn_fail("CAN'T REACH MUSE");   /* its reply would come on the subscription (the ESP32's turn ends too) */
+			turn_fail("CAN'T REACH SERVICE");   /* its reply would come on the subscription (the ESP32's turn ends too) */
 		}
 		return;
 	}
@@ -1147,7 +1147,7 @@ void mgch_on_frame(int64_t id, int status, const uint8_t *data, size_t len, bool
 	}
 	if (status < 0) {
 		C.chat.id = 0;   /* gone: nothing to cancel */
-		turn_fail("CAN'T REACH MUSE");
+		turn_fail("CAN'T REACH SERVICE");
 		return;
 	}
 	if (status) {
@@ -1163,7 +1163,7 @@ void mgch_on_frame(int64_t id, int status, const uint8_t *data, size_t len, bool
 	if (st < 200 || st >= 300) {
 		say('W', "chat: chat/stream HTTP %d (%u bytes of body)", st, (unsigned)C.chat.len);   /* the body may echo the turn */
 		C.chat.id = 0;
-		turn_fail("MUSE DIDN'T TAKE IT");
+		turn_fail("SERVICE DIDN'T TAKE IT");
 		return;
 	}
 	on_ack();

@@ -8200,7 +8200,7 @@ static void test_held_turn(void)
 
     /* Routing: a set-up gadget's press with the link up but the client not proven or
      * not ready is a held live turn; proven and ready, live; no link, the queue (or nothing); not set up,
-     * nothing ("Open Muse app" / "Connecting" as before); Wi-Fi first where it can take it. */
+     * nothing ("Open companion app" / "Connecting" as before); Wi-Fi first where it can take it. */
     mg_route_inputs_t in = { .client_connected = true, .client_ready = true, .ptt_enabled = true, .held_ok = true };
     CHECK(mg_route_decide(MG_POLICY_BLE_ONLY, &in) == MG_ROUTE_BLE);
     in.unproven = true;

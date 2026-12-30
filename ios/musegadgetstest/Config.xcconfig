@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Muse Gadgets Test's build settings (the Xcode project's base
+// Gadget Test's build settings (the Xcode project's base
 // configuration; build.sh reads the bundle ID from here too).
 //
 // Your own settings go in Local.xcconfig next to this file (git-ignored),

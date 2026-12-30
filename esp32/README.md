@@ -485,7 +485,7 @@ in the user's home on the VM, over Link's session, on every board:
 and limits.
 
 To show your phone's camera on a board's screen, build it with
-`MUSE_VIDEO=1 tools/muse/board.sh build <board>` and run Muse Gadgets Test
+`MUSE_VIDEO=1 tools/muse/board.sh build <board>` and run Gadget Test
 ([Android](../android/musegadgetstest), [iPhone](../ios/musegadgetstest)) on a phone on the
 same Wi-Fi, then open Phone camera on the board: the phone encodes H.264 or
 VP8, the board decodes and draws it, 30 fps on the round 466 px boards. [`../protocols/VIDEO.md`](../protocols/VIDEO.md) explains how, and

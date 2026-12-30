@@ -35,7 +35,7 @@ MARK = 'x264_mv_cheap_bad'
 
 HELPER = '''
 
-/* mv-cheap (added by Muse Gadgets Test's jni/x264_mvcheap.py): whether a quarter-pel
+/* mv-cheap (added by Gadget Test's jni/x264_mvcheap.py): whether a quarter-pel
  * MV is one the decoder interpolates slowly. */
 static inline int x264_mv_cheap_bad( int mode, int mx, int my )
 {

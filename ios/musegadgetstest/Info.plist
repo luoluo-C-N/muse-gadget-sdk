@@ -20,9 +20,9 @@ limitations under the License.
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Muse Gadgets Test</string>
+    <string>Gadget Test</string>
     <key>CFBundleName</key>
-    <string>Muse Gadgets Test</string>
+    <string>Gadget Test</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -69,11 +69,11 @@ limitations under the License.
         <false/>
     </dict>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Connects to Muse gadgets over Bluetooth to stream video to them.</string>
+    <string>Connects to gadgets over Bluetooth to stream video to them.</string>
     <key>NSCameraUsageDescription</key>
-    <string>Streams the camera to your Muse gadget's display.</string>
+    <string>Streams the camera to your gadget's display.</string>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Finds Muse gadgets on your Wi-Fi network and streams video to them.</string>
+    <string>Finds gadgets on your Wi-Fi network and streams video to them.</string>
     <key>NSBonjourServices</key>
     <array>
         <string>_musevideo._tcp</string>

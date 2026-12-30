@@ -127,8 +127,8 @@ int main(void)
 	reset_events();
 	int reqs_before = nr;
 	CHECK(!mgch_note_begin() && !mgch_text("hi") && nr == reqs_before && ev_n[MGCH_EV_ERROR] == 2 &&
-		      !strcmp(ev_text[MGCH_EV_ERROR], "CAN'T REACH MUSE") && !mgch_busy(),
-	      "no node id with no subscription: nothing goes out, both turns fail CAN'T REACH MUSE");
+		      !strcmp(ev_text[MGCH_EV_ERROR], "CAN'T REACH SERVICE") && !mgch_busy(),
+	      "no node id with no subscription: nothing goes out, both turns fail CAN'T REACH SERVICE");
 	NODE = "gadget-9f5383";
 
 	/* a voice note: 1.23 s of audio in 10 ms frames */
@@ -327,7 +327,7 @@ int main(void)
 	mgch_text("hi");
 	chat = by_path("/chat/stream");
 	mgch_on_frame(chat->id, -1, NULL, 0, true);
-	CHECK(ev_n[MGCH_EV_ERROR] == 1 && !strcmp(ev_text[MGCH_EV_ERROR], "CAN'T REACH MUSE"), "the session ends under it: can't reach Muse");
+	CHECK(ev_n[MGCH_EV_ERROR] == 1 && !strcmp(ev_text[MGCH_EV_ERROR], "CAN'T REACH SERVICE"), "the session ends under it: can't reach service");
 	/* the subscription ends mid-turn, a reply part way: it can't come, the turn ends at once */
 	reset_events();
 	mgch_text("hi");
@@ -338,8 +338,8 @@ int main(void)
 	line(sub->id, "{\"type\":\"event\",\"seq\":60,\"event\":\"delta.text_append\",\"payload\":{\"message_id\":\"a9\",\"text\":\"Part\"}}");
 	CHECK(ev_n[MGCH_EV_REPLY] == 1 && !strcmp(ev_text[MGCH_EV_REPLY], "Part"), "a reply part way");
 	mgch_on_frame(sub->id, -1, NULL, 0, true);
-	CHECK(ev_n[MGCH_EV_ERROR] == 1 && !strcmp(ev_text[MGCH_EV_ERROR], "CAN'T REACH MUSE") && !mgch_busy(),
-	      "the subscription ends mid-turn, a reply part way: can't reach Muse at once");
+	CHECK(ev_n[MGCH_EV_ERROR] == 1 && !strcmp(ev_text[MGCH_EV_ERROR], "CAN'T REACH SERVICE") && !mgch_busy(),
+	      "the subscription ends mid-turn, a reply part way: can't reach service at once");
 	/* the subscription ends: the next turn opens another */
 	mgch_on_frame(sub->id, -1, NULL, 0, true);
 	int before_n = nr;

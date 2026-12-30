@@ -83,7 +83,7 @@ test("every Japanese string is translated", () => {
   // footer's closing "." has no Japanese counterpart.
   const emptyEn = ["install.dialogLanguage"];
   const emptyJa = ["footer.built.after"];
-  const names = ["status.device.hatch.vm"];   // "Muse VM"
+  const names = ["status.device.hatch.vm"];   // "Service VM"
   for (const [key, en] of Object.entries(STRINGS.en)) {
     const jaText = STRINGS.ja[key];
     if (emptyJa.includes(key)) assert.equal(jaText, "", key);
@@ -317,9 +317,9 @@ test("messages and errors follow the language after they're made", () => {
 
 test("status labels are translated; unknown fields keep their names", ja(() => {
   const rows = statusRows({ board: "B", device: { brightness: 80, hatch: { token: true } }, constructor: 1 });
-  assert.deepEqual(rows, [["ボード", "B"], ["明るさ（%）", "80"], ["Muse認証情報の設定有無", "設定済み"], ["constructor", "1"]]);
-  assert.deepEqual(statusRows({ device: { hatch: { token: false } } }), [["Muse認証情報の設定有無", "未設定"]]);
-  assert.deepEqual(statusRows({ device: { hatch: { token: "mgst_secret" } } }), [["Muse認証情報の設定有無", "設定済み"]]);
+  assert.deepEqual(rows, [["ボード", "B"], ["明るさ（%）", "80"], ["サービスの認証情報", "設定済み"], ["constructor", "1"]]);
+  assert.deepEqual(statusRows({ device: { hatch: { token: false } } }), [["サービスの認証情報", "未設定"]]);
+  assert.deepEqual(statusRows({ device: { hatch: { token: "mgst_secret" } } }), [["サービスの認証情報", "設定済み"]]);
 }));
 
 test("board notes become bold and code elements, and markup stays text", () => {

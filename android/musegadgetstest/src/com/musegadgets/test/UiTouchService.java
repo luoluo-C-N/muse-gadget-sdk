@@ -27,13 +27,13 @@ import java.util.ArrayDeque;
 /**
  * Touches from the gadget into whatever app is on the phone's screen, for
  * the mirrored window (protocols/UI.md, Touch events): an accessibility
- * service (the user turns it on once, Settings > Accessibility > Muse Gadgets
- * Test touch) that replays each touch as a continued gesture stroke. Points
+ * service (the user turns it on once, Settings > Accessibility > Gadget Test
+ * touch) that replays each touch as a continued gesture stroke. Points
  * queue while a segment plays; each completed segment starts the next from
  * where it ended. No HID pairing needed, Android only.
  */
 public final class UiTouchService extends AccessibilityService {
-    private static final String TAG = "MuseCam";
+    private static final String TAG = "GadgetCam";
     private static volatile UiTouchService instance;
 
     /* A queued touch in screen pixels, with the generation it was injected under. */

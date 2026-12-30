@@ -51,7 +51,7 @@ static atomic_int s_card;
 static atomic_bool s_ready, s_paired, s_restore_pending, s_picture_visible;
 static atomic_bool s_force_restore;
 static portMUX_TYPE s_title_lock = portMUX_INITIALIZER_UNLOCKED;
-static char s_title[32] = "Muse";
+static char s_title[32] = "Gadget";
 
 static void put_pixel(int x, int y, unsigned ink) {
     epd420_set_ink(s_band + (y - s_band_y) * ROW_BYTES, x, ink);
@@ -112,7 +112,7 @@ static bool draw_status_card(status_card_t card, void (*starts)(void)) {
     portEXIT_CRITICAL(&s_title_lock);
     static const char *const labels[] = {
         [CARD_NONE] = "Starting", [CARD_STARTING] = "Starting",
-        [CARD_PAIR] = "Open Muse to pair", [CARD_CONFIRM] = "Press BOOT to confirm",
+        [CARD_PAIR] = "Open companion app to pair", [CARD_CONFIRM] = "Press BOOT to confirm",
         [CARD_CONNECTING] = "Connecting",
         [CARD_CONNECTED] = "Paired / Connected", [CARD_RECONNECTING] = "Reconnecting",
         [CARD_ERROR] = "Connection error",
@@ -418,7 +418,7 @@ void led_status_set_state(led_state_t state) {
 }
 
 void led_status_set_title(const char *title) {
-    const char *next = title && title[0] ? title : "Muse";
+    const char *next = title && title[0] ? title : "Gadget";
     portENTER_CRITICAL(&s_title_lock);
     bool changed = strncmp(s_title, next, sizeof(s_title) - 1) != 0;
     strlcpy(s_title, next, sizeof(s_title));

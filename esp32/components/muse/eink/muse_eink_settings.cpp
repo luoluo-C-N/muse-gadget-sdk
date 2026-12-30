@@ -641,7 +641,7 @@ static void on_action(const ActionEvent &e, void *)
         char host[MUSE_HOST_MAX + 1];
         muse_settings_server_host(host);
         g_app->clearTapFlash();
-        open_text("Muse server", host, false, MUSE_HOST_MAX, "Empty for the default", on_muse_host_done, MUSE);
+        open_text("Service server", host, false, MUSE_HOST_MAX, "Empty for the default", on_muse_host_done, MUSE);
         break;
     }
     case ACT_MUSE_VM: {
@@ -747,7 +747,7 @@ static void tick_home(void)
     if (p.battery_pct < 0) strlcpy(buf, "USB", sizeof(buf));
     else snprintf(buf, sizeof(buf), "%s%d%%", p.charging ? LV_SYMBOL_CHARGE " " : "", p.battery_pct);
     SET(s_home_battery, buf);
-    snprintf(buf, sizeof(buf), "Muse %s  -  %s", esp_app_get_description()->version,
+    snprintf(buf, sizeof(buf), "Gadget %s  -  %s", esp_app_get_description()->version,
              w.state == MUSE_WIFI_CONNECTED ? w.ip : "offline");
     SET(s_about, buf);
 }
@@ -840,7 +840,7 @@ static void tick_muse(void)
     const char *paired = !muse_link_vm_linked()        ? "not paired"
                          : muse_link_sdk_token_changed() ? "paired with another SDK token, pair again to use this one"
                                                          : "paired";
-    snprintf(buf, sizeof(buf), "Muse app: %s\n%s", paired, muse_link_state_name(muse_link_state()));
+    snprintf(buf, sizeof(buf), "Companion app: %s\n%s", paired, muse_link_state_name(muse_link_state()));
     bool layout_changed = SET_NOTE(s_link_status, buf);
     if (s_link_reset_armed_us && esp_timer_get_time() - s_link_reset_armed_us >= 5000000) {
         s_link_reset_armed_us = 0;
@@ -1038,7 +1038,7 @@ static void title(Screen &screen, const char *text, bool back)
 static void page_home(Column &c)
 {
     row(c, LV_SYMBOL_WIFI, "Wi-Fi", s_home_wifi, ACT_NAV, WIFI);
-    row(c, LV_SYMBOL_HOME, "Muse", s_home_muse, ACT_NAV, MUSE);
+    row(c, LV_SYMBOL_HOME, "Service", s_home_muse, ACT_NAV, MUSE);
     row(c, LV_SYMBOL_BLUETOOTH, "Bluetooth", s_home_ble, ACT_NAV, BLE);
     row(c, LV_SYMBOL_VOLUME_MAX, "Sound", s_home_sound, ACT_NAV, SOUND);
     row(c, LV_SYMBOL_EYE_CLOSE, "Sleep", s_home_sleep, ACT_NAV, SLEEP);
@@ -1069,7 +1069,7 @@ static void page_wifi(Column &c)
         }
     }
     info_row(c, "MAC address", s_mac);
-    note(c, "Muse remembers up to 8 networks and joins the strongest one in range. Tap a saved one twice to forget it.");
+    note(c, "The gadget remembers up to 8 networks and joins the strongest one in range. Tap a saved one twice to forget it.");
 }
 
 static void page_proxy(Column &c)
@@ -1095,7 +1095,7 @@ static void page_muse(Column &c)
     row(c, nullptr, "Device token", s_muse_token, ACT_MUSE_TOKEN);
     row(c, nullptr, "SDK token", s_muse_sdk, ACT_MUSE_SDK);
     button(c, "Test connection", ACT_MUSE_TEST);
-    note(c, "Pair with the Muse app to use your account; a device token here overrides it, and a long one is "
+    note(c, "Pair with the companion app to use your account; a device token here overrides it, and a long one is "
             "easier to send over Bluetooth. The VM ID picks one of your VMs. The SDK token is from "
             "gadgets.muse.ai; one set here replaces the firmware's. "
             "Reset pairing forgets Wi-Fi and the app pairing, then restarts.");
@@ -1106,8 +1106,8 @@ static void page_ble(Column &c)
     switch_row(c, "Phone setup", s_ble_on, ACT_BLE_SW);
     note(c, s_ble_status);
     button(c, "Forget paired phones", ACT_BLE_FORGET);
-    note(c, "When on, Muse is visible to phones nearby. Set up Wi-Fi and your Muse account in the Muse app, "
-            "or open tools/muse/ble_setup.html in Chrome, connect, and enter the code Muse shows to pair.");
+    note(c, "When on, the gadget is visible to phones nearby. Set up Wi-Fi and your account in the companion app, "
+            "or open tools/muse/ble_setup.html in Chrome, connect, and enter the code the gadget shows to pair.");
 }
 
 static void page_sound(Column &c)
@@ -1125,7 +1125,7 @@ static void page_sound(Column &c)
 
 static void page_sleep(Column &c)
 {
-    note(c, "Turn the screen off after Muse has been idle for:");
+    note(c, "Turn the screen off after the gadget has been idle for:");
     for (int i = 0; i < SLEEP_COUNT; i++) {
         bool cur = SLEEP_CHOICES[i] == s_sleep_cur;
         row(c, nullptr, SLEEP_NAMES[i], cur ? LV_SYMBOL_OK : "", ACT_SLEEP_CHOICE, (int16_t)i, cur);
@@ -1152,7 +1152,7 @@ static void page_battery(Column &c)
 
 static void page_power(Column &c)
 {
-    note(c, "Power Muse off completely?");
+    note(c, "Power the gadget off completely?");
     button(c, LV_SYMBOL_POWER "  Power off", ACT_POWER_OFF);
     button(c, "Cancel", ACT_BACK);
     char text[128];
@@ -1251,7 +1251,7 @@ void settings_screen(Screen &screen)
         page_text(screen);
         return;
     }
-    static const char *const TITLES[PAGE_COUNT] = {"SETTINGS", "WI-FI", "MUSE", "BLUETOOTH", "SOUND",
+    static const char *const TITLES[PAGE_COUNT] = {"SETTINGS", "WI-FI", "SERVICE", "BLUETOOTH", "SOUND",
                                                    "AUTO-SLEEP", "BATTERY", "POWER", "PROXY", ""};
     title(screen, TITLES[s_page], s_page != HOME);
     Column c{&screen, g_w / 2 - LIST_W / 2, LIST_TOP - s_scroll};

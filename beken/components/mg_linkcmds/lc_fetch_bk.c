@@ -623,7 +623,7 @@ static bool vm_range(lc_fetch_t *f)
 		return true;
 	}
 	if (st == -2) {
-		set_err(f, "download_failed", "Muse isn't connected: the toy reads the file through the phone's Muse app");
+		set_err(f, "download_failed", "Service isn't connected: the toy reads the file through the phone's companion app");
 	} else if (st == -1) {
 		set_retry(f, "the VM connection dropped (%u bytes so far)", (unsigned)f->bytes);
 	} else if (st == -4) {

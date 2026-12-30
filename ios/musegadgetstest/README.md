@@ -14,13 +14,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Muse Gadgets Test for iPhone
+# Gadget Test for iPhone
 
 <img src="../../.github/images/musegadgetstest/ios.jpg" width="300" align="right"
  alt="The app on an iPhone streaming color bars over Wi-Fi to an ESP-Mosaico as H.264 in two bands, 480x480 at 30 fps: the stats over the preview, what's playing with its Stop button, and the Video tab's list of sources">
 
 The iPhone version of [`../../android/musegadgetstest`](../../android/musegadgetstest):
-it streams the camera, color bars or a sample clip to a Muse gadget's
+it streams the camera, color bars or a sample clip to a gadget's
 display over Wi-Fi ([`../../protocols/VIDEO.md`](../../protocols/VIDEO.md)),
 with the same screen, settings, flow control and bitrate adaptation. Each
 Swift file is the Android class of the same name: `WifiLink` (Bonjour
@@ -167,7 +167,7 @@ does on the running app what tapping it does (`camera`, `pattern`, `clip:bunny`,
 `codec`, `stop`; for `xcrun devicectl device process launch --payload-url`), as
 Android's `--es pick` does with `files/bench`; without the marker, and in Release
 builds, it's ignored, since any app or web page can open a URL. The log
-(as Android's `MuseCam` tag) goes to Xcode's console, or to stdout with
+(as Android's `GadgetCam` tag) goes to Xcode's console, or to stdout with
 `xcrun devicectl device process launch --console ...`.
 
 Over musegadgets BLE (`Sources/GadgetLink.swift`, CoreBluetooth): the
@@ -226,7 +226,7 @@ sent only when it changes, over musegadgets BLE. Sources:
 - **Whole screen (broadcast)**: the ReplayKit broadcast upload extension
   (`Broadcast/SampleHandler.swift`), started from the system's picker (UI tab >
   Start or stop broadcast, or Control Center's screen recording button held
-  down > Muse Gadget). It runs while you use other apps and streams on its own
+  down > Gadget). It runs while you use other apps and streams on its own
   Bluetooth connection to the gadget picked in the app (no app groups needed:
   the window, warp and gadget come through a shared keychain group, see
   `Sources/ui/UiShared.swift`).
@@ -247,7 +247,7 @@ sent only when it changes, over musegadgets BLE. Sources:
   pointer on, move it. So the camera needs the user's start on each
   connection: a gadget's ask to start it shows a prompt once per connection,
   and only a yes starts it.
-  A gadget set up by the Muse app keeps its key in that app, so the broadcast
+  A gadget set up by the companion app keeps its key in that app, so the broadcast
   refuses it and says how to fix it, as it does for no key, a wrong one, or a
   gadget without the token proof.
 
@@ -288,8 +288,8 @@ Not ported: Android's raw-file test source and its bench dumps
 
 ## Live call
 
-Live call (a video call with your Muse, started from a gadget) is in the
-Muse app only, on the app's own sign-in. This app doesn't implement it. A
+Live call (a video call with the service, started from a gadget) is in the
+companion app only, on the app's own sign-in. This app doesn't implement it. A
 gadget's side of it (`mg_command_live_call`, video and subtitles in
 [`../../protocols/mgcommands.h`](../../protocols/mgcommands.h)) is tested
-with the Muse app.
+with the companion app.

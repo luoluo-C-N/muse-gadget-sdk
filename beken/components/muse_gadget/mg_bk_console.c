@@ -18,7 +18,7 @@
  * Console words, on the UART shell (`ap_cmd <word>` through the CP's shell)
  * and the Nordic UART, one line each:
  *   mg                 status
- *   sdktoken <token>   store the Muse Gadgets SDK token (never echoed; the wired console only)
+ *   sdktoken <token>   store the SDK token (never echoed; the wired console only)
  *   sdktoken?          whether one is stored: its length and a SHA-256 prefix
  *   mg.clear           forget the Link setup set (back to not set up)
  *   vol [0-100]        the speaker level
@@ -261,7 +261,7 @@ static void cli_word(char *buf, int len, int argc, char **argv)
 static const struct cli_command s_words[] = {
 	{"mg", "musegadgets status", cli_word},
 	{"mg?", "musegadgets status", cli_word},
-	{"sdktoken", "sdktoken <token>: store the Muse Gadgets SDK token", cli_word},
+	{"sdktoken", "sdktoken <token>: store the SDK token", cli_word},
 	{"sdktoken?", "is an SDK token stored", cli_word},
 #if CONFIG_MG_AUTOMATION
 	{"pair.confirm", "bench: confirm a waiting pairing", cli_word},

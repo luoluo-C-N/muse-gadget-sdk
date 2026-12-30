@@ -40,7 +40,7 @@ import android.webkit.WebViewClient;
  * MotionEvents injected into the WebView.
  */
 final class UiWebSource {
-    private static final String TAG = "MuseCam";
+    private static final String TAG = "GadgetCam";
 
     private final Context ctx;
     private final Handler main = new Handler(Looper.getMainLooper());

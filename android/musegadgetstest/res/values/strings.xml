@@ -15,6 +15,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 <resources>
-    <string name="ui_touch_label">Muse Gadgets Test touch</string>
+    <string name="ui_touch_label">Gadget Test touch</string>
     <string name="ui_touch_description">Lets your gadget\'s touchscreen tap and swipe on the part of this phone\'s screen it mirrors. It performs gestures only while you mirror the screen to a gadget, and reads nothing on the screen.</string>
 </resources>

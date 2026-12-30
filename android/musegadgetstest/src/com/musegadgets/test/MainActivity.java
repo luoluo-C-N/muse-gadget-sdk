@@ -31,10 +31,10 @@ import android.view.TextureView;
 import android.view.WindowManager;
 
 /**
- * Muse Gadgets Test: finds the gadget on the local network, and streams the camera
+ * Gadget Test: finds the gadget on the local network, and streams the camera
  * (or an open sample clip) to it when the gadget's menu asks (its "want" message)
  * or, with auto on (a bench option), as soon as it's connected. Stats on
- * screen and in logcat (tag MuseCam), the gadget's decode stats included.
+ * screen and in logcat (tag GadgetCam), the gadget's decode stats included.
  * The screen (AppScreen) is a preview with the stats over it, above tabs of
  * settings-style lists (Tabs); this class runs the streams.
  *

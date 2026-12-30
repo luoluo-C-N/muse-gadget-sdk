@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Builds Muse Gadgets Test without Gradle (Android Studio: open this directory,
+# Builds Gadget Test without Gradle (Android Studio: open this directory,
 # or ./gradlew installDebug): javac, d8, aapt2, zipalign, apksigner
 # from the Android SDK (ANDROID_HOME, or ~/Library/Android/sdk), signed with
 # the debug key. ./build.sh [install]
@@ -52,7 +52,7 @@ assets=()
 # APP_ID (and APP_LABEL) install a second copy beside the usual one, e.g.
 # APP_ID=com.musegadgets.test.ui APP_LABEL="MG Test (UI)".
 sed -e 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.musegadgets.test">|' \
-    -e "s|android:label=\"Muse Gadgets Test\"|android:label=\"${APP_LABEL:-Muse Gadgets Test}\"|" \
+    -e "s|android:label=\"Gadget Test\"|android:label=\"${APP_LABEL:-Gadget Test}\"|" \
     "$here/AndroidManifest.xml" > "$out/AndroidManifest.xml"
 "$bt/aapt2" compile --dir "$here/res" -o "$out/res.zip"
 # APP_ID installs beside the usual build (e.g. com.musegadgets.test.ui); the classes keep their package.

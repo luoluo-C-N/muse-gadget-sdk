@@ -391,7 +391,7 @@ Wi-Fi is gone.
    `protocols/test-vectors/reply-text-v1.json`, which the chat host test
    replays); a reply that comes before the turn's ack is held and shows once the
    ack names the turn, an ack that never comes ends the turn ("NO ANSWER"),
-   and a subscription that drops mid-turn ends it too ("CAN'T REACH MUSE").
+   and a subscription that drops mid-turn ends it too ("CAN'T REACH SERVICE").
    An owner change drops what is left of a reply: the page on the eye (a
    prompt covering it or not, its reply already emptied or not), the pages
    not yet shown and an error the former owner's turn still owed, before
@@ -510,7 +510,7 @@ On the board:
 - `display.draw_file` is built but not registered (`display.show_image`
   covers it), as on the ESP32 when both exist.
 - A revoked refresh token unpairs the gadget: it needs a new setup in the
-  Muse app. One set up before the node id was saved with its record isn't
+  companion app. One set up before the node id was saved with its record isn't
   unpaired by a refused refresh, nor at boot (the ESP32 unpairs such a setup
   at boot): when Muse keeps refusing it, set it up again.
 - NAPT keeps an idle UDP mapping 2 s after the last datagram (the SDK's lwIP

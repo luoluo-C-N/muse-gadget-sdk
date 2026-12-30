@@ -36,7 +36,7 @@ import java.util.Locale;
  * no deblocking, infinite GOP. With two bands each is its own encoder.
  */
 final class UiStreamer implements UiRenderer.Listener {
-    private static final String TAG = "MuseCam";
+    private static final String TAG = "GadgetCam";
 
     /* The policy (the codec study's numbers; see protocols/UI.md): a change
      * at the finest of QPS whose frame fits budgetMs of the link, then

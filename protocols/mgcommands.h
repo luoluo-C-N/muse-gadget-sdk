@@ -2708,7 +2708,7 @@ MG_ENUM(uint8_t, mg_live_call_failure_reason_t) {
   // No reason given: the device shows its usual failure text.
   mg_live_call_failure_unspecified = 0,
   // The phone needs the user before calls can start (the Muse app's voice
-  // intro, the microphone permission). The device shows "Open the Muse app
+  // intro, the microphone permission). The device shows "Open the companion app
   // to finish setting up calls"; the client prompts on the phone.
   mg_live_call_failure_setup_required = 1,
 };

@@ -70,7 +70,7 @@ In those cases, please go through the process outlined on that page and do not f
 Program an off-the-shelf ESP32 board or set up a Raspberry Pi with our device SDKs, then connect Muse to your displays, buttons, sensors, actuators, and whatever else you've got lying on your workbench. We open sourced the SDKs and firmware here.
 It's built by hackers, for hackers, just for fun. Side effects of tinkering may include bricked boards, voided warranties, brownouts, or bankruptcies.
 Proceed at your own risk! Before you flash or pair a gadget, get an token to pair.
-Muse Gadgets Test's sample clips aren't in this repository: the app fetches a few seconds of the Blender Foundation's open movies (CC BY 3.0) when one is played, and shows their credits. Muse Gadgets Test can use x264 (GPL-2.0) on the phone; this repository carries none of its code.
+Gadget Test's sample clips aren't in this repository: the app fetches a few seconds of the Blender Foundation's open movies (CC BY 3.0) when one is played, and shows their credits. Gadget Test can use x264 (GPL-2.0) on the phone; this repository carries none of its code.
 See the License for the specific language governing permissions and limitations under the License. How to build this firmware and flash it onto your own ESP32 board.
 one. Its Vendor sources table lists each vendor's code for its boards: read it before adding a feature to one.
 The default profile expects the C5 DevKitC-1: an addressable status LED on GPIO27, the BOOT button on GPIO28 (active low), 8 MB flash and quad PSRAM. default).

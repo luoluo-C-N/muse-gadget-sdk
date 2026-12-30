@@ -143,7 +143,7 @@ function log(msg, cls) {
 
 // Every GATT operation once connected, writes and status reads alike, goes through queue one at a time: Chrome on
 // Android fails one started while another is in flight. Each write waits for the previous one's response. That
-// response only says Muse took the line; its result (ok, or an error such as busy or locked) comes as the status
+// response only says the service took the line; its result (ok, or an error such as busy or locked) comes as the status
 // notification, logged below.
 function send(cmd, value = '') {
   const to = link;
@@ -154,8 +154,8 @@ function send(cmd, value = '') {
   return queue;
 }
 
-// Steps go one at a time, each only after Muse answered the one before: a step that wasn't taken or came back with
-// an error stops the rest (what names them in the log). Resolves true only when Muse took every step.
+// Steps go one at a time, each only after the service answered the one before: a step that wasn't taken or came back with
+// an error stops the rest (what names them in the log). Resolves true only when the service took every step.
 function sendSteps(steps, what) {
   const to = link;
   queue = queue.then(async () => {
@@ -176,7 +176,7 @@ function sendSteps(steps, what) {
       const msg = await answer;
       waiter = null;
       if (!msg || msg.includes('error')) {
-        if (!msg) log(`${what} not sent: Muse didn't answer`, 'bad');
+        if (!msg) log(`${what} not sent: the service didn't answer`, 'bad');
         return false;   // an error result is already in the log
       }
     }
@@ -345,7 +345,7 @@ $('disconnect').onclick = () => link?.device.gatt.disconnect();
 $('wifi-join').onclick = async () => {
   const ssid = $('ssid').value.trim();
   if (!ssid) { log('Enter a network name', 'bad'); return; }
-  // One join: a network name or password Muse didn't take stops it before wifi.connect.
+  // One join: a network name or password the service didn't take stops it before wifi.connect.
   const steps = [['wifi.ssid', ssid]];
   if ($('pass').value) steps.push(['wifi.pass', $('pass').value]);
   steps.push(['wifi.connect', '']);
@@ -355,7 +355,7 @@ $('wifi-join').onclick = async () => {
 $('wifi-forget').onclick = () => { $('ssid').value = ''; send('wifi.forget'); };
 
 $('hatch-save').onclick = async () => {
-  // One save: a server, VM or token part Muse didn't take stops the rest.
+  // One save: a server, VM or token part the service didn't take stops the rest.
   const steps = [['hatch.host', $('host').value.trim()], ['hatch.vm', $('vm').value.trim()]];
   const token = $('token').value.trim();
   if (token) steps.push(...tokenSteps(token));

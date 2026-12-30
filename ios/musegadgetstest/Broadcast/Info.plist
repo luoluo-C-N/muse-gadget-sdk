@@ -20,7 +20,7 @@ limitations under the License.
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Muse Gadget</string>
+    <string>Gadget</string>
     <key>CFBundleName</key>
     <string>MuseGadgetsBroadcast</string>
     <key>CFBundleExecutable</key>
@@ -36,7 +36,7 @@ limitations under the License.
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Streams your screen to your Muse gadget over Bluetooth.</string>
+    <string>Streams your screen to your gadget over Bluetooth.</string>
     <key>NSExtension</key>
     <dict>
         <key>NSExtensionPointIdentifier</key>

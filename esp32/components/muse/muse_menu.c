@@ -406,7 +406,7 @@ static void status_text(char *buf, size_t n)
     }
     const char *phone = b.state == MUSE_BLE_OFF ? muse_lang_menu("Off")
                       : (b.state == MUSE_BLE_CONNECTED ? muse_lang_menu("Connected") : b.name);
-    snprintf(buf, n, muse_lang_menu("Wi-Fi %s\nIP    %s\nLink  %s\nMuse  %s\nPhone %s\nPower %s\nVer   %s"),
+    snprintf(buf, n, muse_lang_menu("Wi-Fi %s\nIP    %s\nLink  %s\nServ  %s\nPhone %s\nPower %s\nVer   %s"),
              w.state == MUSE_WIFI_CONNECTED ? w.ssid : muse_lang_menu(w.state == MUSE_WIFI_OFF ? "off" : "offline"),
              w.state == MUSE_WIFI_CONNECTED ? w.ip : "-", muse_lang_menu(muse_link_state_name(muse_link_state())),
              muse_lang_menu(muse_chat_state_name(h.state)), phone, batt,
@@ -535,7 +535,7 @@ static void show(view_t view)
         break;
     case VIEW_POWER: {
         char text[96];
-        snprintf(text, sizeof(text), muse_lang_menu("Turn Muse off?\n\nPress the %s button to turn it back on."),
+        snprintf(text, sizeof(text), muse_lang_menu("Turn gadget off?\n\nPress the %s button to turn it back on."),
                  muse_board->keyboard      ? "GO"
                  : muse_board->wake_button ? muse_board->wake_button
                                            : muse_board->aux_button);
@@ -548,7 +548,7 @@ static void show(view_t view)
     }
     case VIEW_RESET:
         set_text(s_title, "Reset pairing");
-        set_text(s_page, "Forget Wi-Fi and the Muse app pairing, then restart?");
+        set_text(s_page, "Forget Wi-Fi and the companion app pairing, then restart?");
         set_text(s_hint_down, muse_board->keyboard ? "Esc Cancel" : "Cancel");
         select_hint("Reset");
         page_hint();

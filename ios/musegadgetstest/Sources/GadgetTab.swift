@@ -59,8 +59,8 @@ enum GadgetTab {
 
     static func about(_ app: MainViewController, _ l: SettingsList) {
         l.header("About")
-        l.info("App") { "Muse Gadgets Test " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") }
+        l.info("App") { "Gadget Test " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") }
         l.info("Bundle") { Bundle.main.bundleIdentifier ?? "" }
-        l.footnote("Streams to Muse gadgets for testing: protocols/VIDEO.md. Logs on the MuseCam tag (Xcode's console).")
+        l.footnote("Streams to gadgets for testing: protocols/VIDEO.md. Logs on the GadgetCam tag (Xcode's console).")
     }
 }

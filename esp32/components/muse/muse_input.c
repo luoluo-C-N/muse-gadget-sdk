@@ -863,7 +863,7 @@ static void aux_button(bool pressed, bool edge)
             muse_state_caption(saved_caption, sizeof(saved_caption), &v);
             saved_owned = muse_state_caption_is_owned();
             muse_state_poke();
-            (void)muse_state_set_caption_owned("HOLD 5S: RESET MUSE / 10S: WEATHERXM");   /* a warning research activity never covers */
+            (void)muse_state_set_caption_owned("HOLD 5S: RESET / 10S: WEATHERXM");   /* a warning research activity never covers */
             wg1200_buzzer_beep(30);
             hinted = true;
         } else if (held_us >= 10000000 && !boot_triggered) {
@@ -877,7 +877,7 @@ static void aux_button(bool pressed, bool edge)
         } else if (held_us >= 5000000 && !reset_armed && !boot_triggered) {
             reset_armed = true;
             muse_state_poke();
-            (void)muse_state_set_caption_owned("RELEASE: RESET MUSE / HOLD 10S: WEATHERXM");
+            (void)muse_state_set_caption_owned("RELEASE: RESET / HOLD 10S: WEATHERXM");
             wg1200_buzzer_beep(60);
         }
         return;
@@ -888,7 +888,7 @@ static void aux_button(bool pressed, bool edge)
     if (edge && !pressed && reset_armed) {
         reset_armed = false;
         swallow = true;
-        muse_state_set_caption("RESETTING MUSE...");
+        muse_state_set_caption("RESETTING...");
         wg1200_buzzer_beep(120);
         muse_settings_set_device_token("", false);
         muse_settings_set_vm_id("");

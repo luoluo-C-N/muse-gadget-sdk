@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Muse Gadgets Test's VP8 clip loops, as a gadget plays them: the keyed
+"""Gadget Test's VP8 clip loops, as a gadget plays them: the keyed
 loop, then steady loops back to back with no decoder reset. Each steady loop
 was encoded to follow the keyed loop, and VP8 carries its entropy
 probabilities from frame to frame unless the encoder is error resilient, so

@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""display.show_image and the Ask Muse for an image test
+"""display.show_image and the Ask the service for an image test
 (CONFIG_MUSE_SESSION_IMAGE, main/session_image.h): a use case taught to Muse
 through the device session alone. The core (parameters, the request to Muse,
 the run's state, its lines) on the host; link.register as each build sends

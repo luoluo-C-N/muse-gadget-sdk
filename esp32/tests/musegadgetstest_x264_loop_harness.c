@@ -16,7 +16,7 @@
 
 
 /*
- * Muse Gadgets Test's H.264 clip loops (ClipStreamer.encodeLoopsX264): the
+ * Gadget Test's H.264 clip loops (ClipStreamer.encodeLoopsX264): the
  * apps' x264 glue (ios/musegadgetstest/native/mgx264.c, the same as the Android
  * JNI's) and the host's libx264 encode a synthetic clip twice in a row, the
  * keyed loop then the steady loop, as the apps do. The clip has a hard cut in

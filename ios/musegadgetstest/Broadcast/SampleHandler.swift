@@ -60,7 +60,7 @@ final class SampleHandler: RPBroadcastSampleHandler, VideoLinkListener {
     private let refLock = NSLock()
     private var refusedSince = false
     private static let fixHint = "Set it up with mg_ble_client (esp32/tools/mg_ble_client.py setup), "
-        + "then import its key in Muse Gadgets Test (UI tab, Screen mirror, Proof key)."
+        + "then import its key in Gadget Test (UI tab, Screen mirror, Proof key)."
 
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
         settings = UiShared.load("settings", MirrorSettings.self) ?? MirrorSettings()
@@ -68,13 +68,13 @@ final class SampleHandler: RPBroadcastSampleHandler, VideoLinkListener {
         UiShared.post(UiShared.notifyStarted)
         UiShared.observe(UiShared.notifyStop) { [weak self] in
             self?.finishBroadcastWithError(NSError(domain: "MuseGadgets", code: 1,
-                                                   userInfo: [NSLocalizedDescriptionKey: "Stopped from Muse Gadgets Test"]))
+                                                   userInfo: [NSLocalizedDescriptionKey: "Stopped from Gadget Test"]))
         }
         UiShared.observe(UiShared.notifySettings) { [weak self] in self?.reloadSettings() }
         UiShared.observe(UiShared.notifyProofKey) { [weak self] in self?.proofKeyChanged() }
         gpu = UiWarp()
         guard !settings.gadgetName.isEmpty else {
-            finish("Pick a gadget in Muse Gadgets Test (Gadget tab), then start the broadcast again.")
+            finish("Pick a gadget in Gadget Test (Gadget tab), then start the broadcast again.")
             return
         }
         /* Pixels go only to a gadget that proves it holds this phone's key for
@@ -174,7 +174,7 @@ final class SampleHandler: RPBroadcastSampleHandler, VideoLinkListener {
                 + "or another device is using its name. " + Self.fixHint)
         case .recovery:
             finish("\(gadgetLabel) is in a recovery mode, so the broadcast can't trust it. "
-                + "Restart it, or update it from Muse Gadgets Test.")
+                + "Restart it, or update it from Gadget Test.")
         case .timeout:
             finish("\(gadgetLabel) didn't answer the token proof. Start the broadcast again; if it keeps failing, "
                 + Self.fixHint.prefix(1).lowercased() + Self.fixHint.dropFirst())
@@ -190,9 +190,9 @@ final class SampleHandler: RPBroadcastSampleHandler, VideoLinkListener {
               link?.proofPending != true else { return }
         let connected = link?.ready() == true
         finish(connected
-            ? "\(gadgetLabel) didn't take the stream. Open Muse Gadgets Test and try again."
+            ? "\(gadgetLabel) didn't take the stream. Open Gadget Test and try again."
             : "Couldn't connect to \(gadgetLabel): it may be connected to another phone, off, or out of range. "
-            + "Check it in Muse Gadgets Test (Gadget tab), then start the broadcast again.")
+            + "Check it in Gadget Test (Gadget tab), then start the broadcast again.")
     }
 
     /* Ends the broadcast with a reason the user sees (ReplayKit shows it) and the app shows. */

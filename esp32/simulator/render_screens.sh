@@ -44,7 +44,7 @@ for pair in stopwatch:m5sw watcher:scw1 mosaico:emo1 c6:wc6; do
   shot $b $c home_unsynced_unpaired "clock=none
 paired=false
 ble=advertising"
-  # Not set up: no device token, "Open Muse app" and the device's
+  # Not set up: no device token, "Open companion app" and the device's
   # name in place of the time and date (keyed on the token, not the clock).
   case $c in
     m5sw) nm=MuseGadget-M5SW-000001 ;;

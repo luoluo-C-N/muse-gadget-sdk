@@ -16,7 +16,7 @@ limitations under the License.
 
 # livebench: latency and quality of the live camera path
 
-Measures what a viewer of the gadget gets from Muse Gadgets Test's live path on
+Measures what a viewer of the gadget gets from Gadget Test's live path on
 repeatable, high-motion input, instead of whatever the camera happens to
 see:
 

@@ -142,7 +142,7 @@ final class ClipStreamer {
         }
         c.measure()
         if !fits(c) {
-            throw NSError(domain: "MuseCam", code: 23, userInfo: [NSLocalizedDescriptionKey:
+            throw NSError(domain: "GadgetCam", code: 23, userInfo: [NSLocalizedDescriptionKey:
                 "a \(c.maxFrame) B frame is over the gadget's \(maxFrameBytes) B" + (vp8 ? ": pick H.264" : "")])
         }
         c.info = String(format: "%@: %d frames @%d fps (%.1f s), keyframe %d B, loop %d kb/s; decode+scale %lld ms, encode %lld ms (%@)",
@@ -160,7 +160,7 @@ final class ClipStreamer {
      */
     private static func decodeScaled(url: String, size: Int, round: Bool, startS: Double, maxFrames: Int) throws -> [Data] {
         guard let u = URL(string: url) else {
-            throw NSError(domain: "MuseCam", code: 10, userInfo: [NSLocalizedDescriptionKey: "bad URL"])
+            throw NSError(domain: "GadgetCam", code: 10, userInfo: [NSLocalizedDescriptionKey: "bad URL"])
         }
         let item = AVPlayerItem(url: u)
         let out = AVPlayerItemVideoOutput(pixelBufferAttributes: [
@@ -178,7 +178,7 @@ final class ClipStreamer {
         let deadline = nowMs() + 30000
         while item.status != .readyToPlay {
             if item.status == .failed || nowMs() > deadline {
-                throw item.error ?? NSError(domain: "MuseCam", code: 11, userInfo: [NSLocalizedDescriptionKey: "couldn't open the clip"])
+                throw item.error ?? NSError(domain: "GadgetCam", code: 11, userInfo: [NSLocalizedDescriptionKey: "couldn't open the clip"])
             }
             Thread.sleep(forTimeInterval: 0.02)
         }
@@ -186,7 +186,7 @@ final class ClipStreamer {
         let sought = DispatchSemaphore(value: 0)
         player.seek(to: start, toleranceBefore: .zero, toleranceAfter: .zero) { _ in sought.signal() }
         if sought.wait(timeout: .now() + 20) == .timedOut {
-            throw NSError(domain: "MuseCam", code: 12, userInfo: [NSLocalizedDescriptionKey: "seek timed out"])
+            throw NSError(domain: "GadgetCam", code: 12, userInfo: [NSLocalizedDescriptionKey: "seek timed out"])
         }
         player.play()
         var frames: [Data] = []
@@ -211,13 +211,13 @@ final class ClipStreamer {
                     }
                 }
             } else if item.status == .failed {
-                throw item.error ?? NSError(domain: "MuseCam", code: 13, userInfo: [NSLocalizedDescriptionKey: "playback failed"])
+                throw item.error ?? NSError(domain: "GadgetCam", code: 13, userInfo: [NSLocalizedDescriptionKey: "playback failed"])
             } else {
                 Thread.sleep(forTimeInterval: 0.004)
             }
         }
         if frames.isEmpty {
-            throw NSError(domain: "MuseCam", code: 14, userInfo: [NSLocalizedDescriptionKey: "decoded no frames"])
+            throw NSError(domain: "GadgetCam", code: 14, userInfo: [NSLocalizedDescriptionKey: "decoded no frames"])
         }
         return frames
     }
@@ -234,7 +234,7 @@ final class ClipStreamer {
             }
             lock.unlock()
         }) else {
-            throw NSError(domain: "MuseCam", code: 15, userInfo: [NSLocalizedDescriptionKey: "no H.264 encoder"])
+            throw NSError(domain: "GadgetCam", code: 15, userInfo: [NSLocalizedDescriptionKey: "no H.264 encoder"])
         }
         for i in 0..<(2 * n) {
             frames[i % n].withUnsafeBytes { e.encode(i420: $0.bindMemory(to: UInt8.self).baseAddress!, index: Int64(i), fps: c.fps, key: i == 0) }
@@ -243,12 +243,12 @@ final class ClipStreamer {
         e.close()
         let got = aus.compactMap { $0 }
         if got.count != 2 * n {
-            throw NSError(domain: "MuseCam", code: 16, userInfo: [NSLocalizedDescriptionKey: "encoder gave \(got.count) frames for \(2 * n)"])
+            throw NSError(domain: "GadgetCam", code: 16, userInfo: [NSLocalizedDescriptionKey: "encoder gave \(got.count) frames for \(2 * n)"])
         }
         c.keyed = Array(got[0..<n])
         c.steady = Array(got[n...])
         if c.steady.contains(where: VTH264.isIdr) {
-            throw NSError(domain: "MuseCam", code: 17, userInfo: [NSLocalizedDescriptionKey: "encoder put a keyframe in the steady loop"])
+            throw NSError(domain: "GadgetCam", code: 17, userInfo: [NSLocalizedDescriptionKey: "encoder put a keyframe in the steady loop"])
         }
     }
 
@@ -279,7 +279,7 @@ final class ClipStreamer {
                 return
             }
             if attempt == 3 {
-                throw NSError(domain: "MuseCam", code: 22, userInfo: [NSLocalizedDescriptionKey:
+                throw NSError(domain: "GadgetCam", code: 22, userInfo: [NSLocalizedDescriptionKey:
                     "a \(big) B frame at \(kbps) kb/s is still over the gadget's \(cap) B"])
             }
             mlog("\(c.name): a \(big) B frame at \(kbps) kb/s is over the gadget's \(cap) B: \(kbps * 7 / 10) kb/s")
@@ -297,7 +297,7 @@ final class ClipStreamer {
         buf = max(1, buf)
         guard let e = X264(w: c.size, h: c.size, fps: c.fps, kbps: kbps, preset: "fast",
                            params: CameraStreamer.withSmallMvRange(CameraStreamer.withMvCheap("no-deblock=1:intra-refresh=0:keyint=infinite:scenecut=0:rc-lookahead=40:mbtree=1:vbv-maxrate=\(maxK):vbv-bufsize=\(buf)", width: c.size), maxFrame: cap)) else {
-            throw NSError(domain: "MuseCam", code: 18, userInfo: [NSLocalizedDescriptionKey: "x264 open failed"])
+            throw NSError(domain: "GadgetCam", code: 18, userInfo: [NSLocalizedDescriptionKey: "x264 open failed"])
         }
         defer { e.close() }
         var aus: [Data] = []
@@ -310,12 +310,12 @@ final class ClipStreamer {
             aus.append(r.data)
         }
         if aus.count != 2 * n {
-            throw NSError(domain: "MuseCam", code: 19, userInfo: [NSLocalizedDescriptionKey: "x264 gave \(aus.count) frames for \(2 * n)"])
+            throw NSError(domain: "GadgetCam", code: 19, userInfo: [NSLocalizedDescriptionKey: "x264 gave \(aus.count) frames for \(2 * n)"])
         }
         c.keyed = Array(aus[0..<n])
         c.steady = Array(aus[n...])
         if c.steady.contains(where: VTH264.isIdr) {
-            throw NSError(domain: "MuseCam", code: 17, userInfo: [NSLocalizedDescriptionKey: "encoder put a keyframe in the steady loop"])
+            throw NSError(domain: "GadgetCam", code: 17, userInfo: [NSLocalizedDescriptionKey: "encoder put a keyframe in the steady loop"])
         }
     }
 
@@ -324,16 +324,16 @@ final class ClipStreamer {
         let n = frames.count
         guard let e = Vpx(w: c.size, h: c.size, fps: c.fps, kbps: c.kbps,
                           params: CameraStreamer.vp8Params(nil, width: c.size) + ":vbr=1:vbv-ms=300:er=1") else {
-            throw NSError(domain: "MuseCam", code: 20, userInfo: [NSLocalizedDescriptionKey: "libvpx open failed"])
+            throw NSError(domain: "GadgetCam", code: 20, userInfo: [NSLocalizedDescriptionKey: "libvpx open failed"])
         }
         defer { e.close() }
         for i in 0..<(2 * n) {
             guard let r = frames[i % n].withUnsafeBytes({ e.encode($0.bindMemory(to: UInt8.self).baseAddress!, pts: Int64(i), key: i == 0) }),
                   !r.data.isEmpty else {
-                throw NSError(domain: "MuseCam", code: 21, userInfo: [NSLocalizedDescriptionKey: "libvpx gave no frame for picture \(i)"])
+                throw NSError(domain: "GadgetCam", code: 21, userInfo: [NSLocalizedDescriptionKey: "libvpx gave no frame for picture \(i)"])
             }
             if i >= n && r.data[r.data.startIndex] & 1 == 0 {
-                throw NSError(domain: "MuseCam", code: 17, userInfo: [NSLocalizedDescriptionKey: "encoder put a keyframe in the steady loop"])
+                throw NSError(domain: "GadgetCam", code: 17, userInfo: [NSLocalizedDescriptionKey: "encoder put a keyframe in the steady loop"])
             }
             if i < n {
                 c.keyed.append(r.data)

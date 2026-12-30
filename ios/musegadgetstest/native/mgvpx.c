@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 /*
- * libvpx's VP8 encoder for Muse Gadgets Test on iOS (the same settings as
+ * libvpx's VP8 encoder for Gadget Test on iOS (the same settings as
  * Android's jni/mgvpx.c): one I420 picture in, one VP8 frame out, no lag.
  * Built by native/build_vpx.sh against your libvpx checkout, with
  * android/musegadgetstest/jni/libvpx_mg.py's two encoder switches.
@@ -112,7 +112,7 @@ void *mgvpx_open(int w, int h, int fps, int kbps, const char *params)
     vp8_mg_lf_max = m->lf;
     vp8_mg_mvcheap = m->mvcheap;
     if (vpx_codec_enc_init(&m->enc, vpx_codec_vp8_cx(), c, 0) != VPX_CODEC_OK) {
-        fprintf(stderr, "MuseCam vpx: encoder init failed\n");
+        fprintf(stderr, "GadgetCam vpx: encoder init failed\n");
         free(m);
         return NULL;
     }

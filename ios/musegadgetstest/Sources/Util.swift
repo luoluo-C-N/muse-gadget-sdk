@@ -17,11 +17,11 @@ import Foundation
 import os
 
 /* Logs go to stdout (xcrun devicectl device process launch --console shows
- * them, like adb logcat -s MuseCam) and to the unified log. */
-private let osLog = Logger(subsystem: "com.musegadgets.test", category: "MuseCam")
+ * them, like adb logcat -s GadgetCam) and to the unified log. */
+private let osLog = Logger(subsystem: "com.musegadgets.test", category: "GadgetCam")
 
 func mlog(_ s: String) {
-    print("MuseCam: " + s)
+    print("GadgetCam: " + s)
     osLog.notice("\(s, privacy: .public)")
 }
 

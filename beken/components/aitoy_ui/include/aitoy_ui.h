@@ -34,8 +34,8 @@ extern "C" {
 
 typedef enum {
 	AITOY_UI_BOOT = 0,      /* eyes open (the boot splash), then idle */
-	AITOY_UI_NOT_SET_UP,    /* one eye shows "Add in Muse app" and the name */
-	AITOY_UI_PAIR_CONFIRM,  /* "Pair with Muse?": press the confirm key */
+	AITOY_UI_NOT_SET_UP,    /* one eye shows "Add in companion app" and the name */
+	AITOY_UI_PAIR_CONFIRM,  /* "Pair with companion app?": press the confirm key */
 	AITOY_UI_PAIRED,        /* the confirm screen's done state, then idle */
 	AITOY_UI_CONNECTING,    /* set up, no app ready: idle eyes that look around */
 	AITOY_UI_IDLE,          /* slow blinks, an occasional glance; nothing redrawn in between */
@@ -93,7 +93,7 @@ void aitoy_ui_set_volume(int volume);
  * else the advertising Bluetooth flash. */
 void aitoy_ui_set_wifi(int wifi, int rssi);
 
-/* A brief caption on the right eye ("Connecting", "Open Muse app", "Hold to
+/* A brief caption on the right eye ("Connecting", "Open companion app", "Hold to
  * talk", "Try again"...); ms 0 uses the default 2.5 s; NULL clears it. */
 void aitoy_ui_caption(const char *text, uint32_t ms);
 /* Whether a caption of text shows it whole (no cut): what a longer text's pages are broken by. */

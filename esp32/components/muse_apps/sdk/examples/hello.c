@@ -56,7 +56,7 @@ GADGET_EXPORT(on_start) void on_start(void)
     ui_align(spinner, ALIGN_CENTER, 0, 0);
 
     int32_t title = ui_create(W_LABEL, UI_ROOT);
-    ui_set_text(title, P_TEXT, "Hello from Muse");
+    ui_set_text(title, P_TEXT, "Hello from the service");
     ui_set(title, P_TEXT_FONT, FONT_20);
     ui_set(title, P_TEXT_COLOR, 0xD8D5CC);
     ui_align(title, ALIGN_CENTER, 0, -36);

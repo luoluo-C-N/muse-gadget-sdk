@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Muse Gadgets Test's H.264 clip loops from x264 (pictures past 240 px):
+"""Gadget Test's H.264 clip loops from x264 (pictures past 240 px):
 the keyed loop starts with the clip's only IDR, and the steady loop, which
 plays over and over after it, must have none. x264 makes an IDR at a scene
 cut, and the steady loop starts where the clip wraps around, which is one

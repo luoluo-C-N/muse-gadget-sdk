@@ -73,9 +73,9 @@ final class GadgetTab {
 
     static void about(MainActivity app, Ui.SettingsList l) {
         l.header("About");
-        l.info("App", () -> "Muse Gadgets Test " + app.versionName());
+        l.info("App", () -> "Gadget Test " + app.versionName());
         l.info("Package", app::getPackageName);
-        l.footnote("Streams to Muse gadgets for testing: protocols/VIDEO.md. Logs on the MuseCam tag "
-                + "(adb logcat -s MuseCam).");
+        l.footnote("Streams to gadgets for testing: protocols/VIDEO.md. Logs on the GadgetCam tag "
+                + "(adb logcat -s GadgetCam).");
     }
 }

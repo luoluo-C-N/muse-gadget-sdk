@@ -639,7 +639,7 @@ static void muse_answer(const req_t *r, int rc, shot_t *s, const char *err)
 		req_t q = *r;
 		if (!cam_inline_step(i, &q.w, &q.h, &q.quality)) {
 			psram_free(s->jpeg);
-			mg_bk_cmd_error(r->call, "the picture couldn't be saved to Muse's files and is too large to send inline");
+			mg_bk_cmd_error(r->call, "the picture couldn't be saved to the service's files and is too large to send inline");
 			return;
 		}
 		psram_free(s->jpeg);

@@ -66,7 +66,7 @@ final class AppScreen {
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(dp(20), dp(8), dp(12), dp(8));
         TextView title = Ui.text(a, 20, Ui.TEXT, true);
-        title.setText("Muse Gadgets Test");
+        title.setText("Gadget Test");
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));

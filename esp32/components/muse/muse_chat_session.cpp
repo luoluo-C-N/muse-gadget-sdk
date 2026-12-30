@@ -1261,7 +1261,7 @@ static bool resolve_vm(char *err, size_t err_cap)
         if (unusable) {
             strlcpy(err, device_auth_error(NOISE_DEVICE_KEY_AUTH_KEY_UNUSABLE), err_cap);
         } else {
-            strlcpy(err, muse_link_vm_linked() ? "Can't reach Muse's server" : "Not paired", err_cap);
+            strlcpy(err, muse_link_vm_linked() ? "Can't reach the service's server" : "Not paired", err_cap);
         }
         return false;
     }
@@ -1291,7 +1291,7 @@ static bool resolve_vm(char *err, size_t err_cap)
         return true;
     }
     free(token);
-    strlcpy(err, rc == MUSE_ACCOUNT_API_AUTH ? "Token rejected" : "Can't reach Muse's server", err_cap);
+    strlcpy(err, rc == MUSE_ACCOUNT_API_AUTH ? "Token rejected" : "Can't reach the service's server", err_cap);
     return false;
 }
 
@@ -1371,7 +1371,7 @@ static bool turn_chat(void)
         return true;
     }
     disconnect("subscribe failed");
-    turn_fail("CAN'T REACH MUSE");
+    turn_fail("CAN'T REACH SERVICE");
     return false;
 }
 
@@ -1465,7 +1465,7 @@ static bool connect_once(char *err, size_t err_cap, int *http_status)
     }
 #endif
     if (!s_host[0]) {
-        strlcpy(err, "No Muse server", err_cap);
+        strlcpy(err, "No service server", err_cap);
         return false;
     }
     conn_t &c = s_conn;
@@ -1639,7 +1639,7 @@ static void turn_finish(void)
 {
     if (s_option_sending) {
         muse_options_result(s_option_send->generation, MUSE_OPTIONS_UNCERTAIN, false,
-                            "Check the Muse app before answering again.");
+                            "Check the companion app before answering again.");
         s_option_sending = false;
     }
     turn_reset_streams();
@@ -1663,7 +1663,7 @@ static void turn_fail(const char *why)
 {
     if (s_option_sending) {
         muse_options_result(s_option_send->generation, MUSE_OPTIONS_UNCERTAIN, false,
-                            "Check the Muse app before answering again.");
+                            "Check the companion app before answering again.");
         s_option_sending = false;
     }
     ESP_LOGW(TAG, "turn failed: %s", why);
@@ -1758,12 +1758,12 @@ static bool turn_start(uint32_t gen, bool text
             strlcpy(s_reply_shown, page, sizeof(s_reply_shown));
             muse_state_set_caption("%s", page);
         } else {
-            muse_state_set_caption(s_connected ? "ASKING MUSE..." : "CONNECTING TO MUSE...");
+            muse_state_set_caption(s_connected ? "ASKING SERVICE..." : "CONNECTING TO SERVICE...");
         }
     }
 #endif
     if (!ensure_connected()) {
-        turn_fail(muse_chat_configured() ? "CAN'T REACH MUSE" : "MUSE NOT SET UP");
+        turn_fail(muse_chat_configured() ? "CAN'T REACH SERVICE" : "SERVICE NOT SET UP");
         return false;
     }
     return true;
@@ -1779,12 +1779,12 @@ static void turn_begin(uint32_t gen)
         if (!muse_chat_node_field(node, sizeof(node), muse_chat_node_id())) {
             /* No node to name: nothing went out, so the turn fails and the connection (and a question waiting for
              * its answer) stays. */
-            turn_fail("CAN'T REACH MUSE");
+            turn_fail("CAN'T REACH SERVICE");
             return;
         }
         if (!open_note()) {
             disconnect("chat open failed");
-            turn_fail("CAN'T REACH MUSE");
+            turn_fail("CAN'T REACH SERVICE");
             return;
         }
         s_turn.phase = P_LISTEN;
@@ -1795,7 +1795,7 @@ static void turn_begin(uint32_t gen)
     s_turn.dict_id = open_stream(K_DICT, "POST", path, nullptr, "application/x-ndjson", nullptr, false);
     if (!s_turn.dict_id) {
         disconnect("dictation open failed");
-        turn_fail("CAN'T REACH MUSE");
+        turn_fail("CAN'T REACH SERVICE");
         return;
     }
     s_turn.phase = P_LISTEN;
@@ -2046,8 +2046,8 @@ static void send_chat(const char *text, const char *modality, bool spoken, cJSON
     const char *node = muse_chat_node_id();
     if (!node || !node[0]) {
         cJSON_Delete(provided);
-        option_unsent("Muse isn't reachable yet. Try again.");
-        turn_fail("CAN'T REACH MUSE");
+        option_unsent("Service isn't reachable yet. Try again.");
+        turn_fail("CAN'T REACH SERVICE");
         return;
     }
     cJSON *body = provided ? provided : cJSON_CreateObject();
@@ -2081,7 +2081,7 @@ static void send_chat(const char *text, const char *modality, bool spoken, cJSON
     cJSON_free(json);
     if (!ok) {
         disconnect("chat/stream failed");
-        turn_fail("CAN'T REACH MUSE");
+        turn_fail("CAN'T REACH SERVICE");
         return;
     }
     s_turn.body_sent = len;
@@ -2128,7 +2128,7 @@ static void text_begin(const char *text, bool ui_text = false)
                 strlcpy(s_reply_shown, page, sizeof(s_reply_shown));
                 muse_state_set_caption("%s", page);
             } else {
-                muse_state_set_caption("WAITING FOR MUSE...");
+                muse_state_set_caption("WAITING FOR SERVICE...");
             }
         }
     }
@@ -2236,13 +2236,13 @@ static void on_dictation_end(bool ok)
         return;
     }
     if (!s_turn.end_sent) {
-        turn_fail(ok ? "MUSE STOPPED LISTENING" : "MUSE COULDN'T LISTEN");
+        turn_fail(ok ? "SERVICE STOPPED LISTENING" : "SERVICE COULDN'T LISTEN");
         return;
     }
 #if CONFIG_MUSE_DICTATION_FIELD
     if (s_turn.dictate) {
         if (!ok || s_turn.dict_error || timed_out) {
-            turn_fail("MUSE COULDN'T LISTEN");   /* the transcript so far stays readable, not final */
+            turn_fail("SERVICE COULDN'T LISTEN");   /* the transcript so far stays readable, not final */
             return;
         }
         /* the last transcript is the final one */
@@ -3135,7 +3135,7 @@ static void turn_detach(void)
     }
     ESP_LOGI(TAG, "no reply after %d s: telling the user, and waiting in the background", (int)(DETACH_US / 1000000));
     char notice[128];
-    strlcpy(notice, "Muse is working on it. I'll tell you when it's done.", sizeof(notice));
+    strlcpy(notice, "Service is working on it. I'll tell you when it's done.", sizeof(notice));
     int i = s_turn.nmsgs++;
     s_turn.msgs[i] = msg_t{};
     strlcpy(s_turn.msgs[i].id, "local-notice", sizeof(s_turn.msgs[i].id));
@@ -3394,7 +3394,7 @@ static void on_chat_ack(stream_t *s)
     if (s_option_sending) {
         if (!s_turn.user_ids[0][0]) {
             muse_options_result(s_option_send->generation, MUSE_OPTIONS_UNCERTAIN, false,
-                                "No acknowledgement. Check the Muse app.");
+                                "No acknowledgement. Check the companion app.");
             s_option_sending = false;
             return;
         }
@@ -3764,7 +3764,7 @@ static void check_turn(void)
         ESP_LOGW(TAG, "turn hit the time cap");
         /* A voice turn that waited out the cap on a busy agent got no reply at all. */
         if (!text && !ours) {
-            turn_fail("NO REPLY FROM MUSE");
+            turn_fail("NO REPLY FROM SERVICE");
             return;
         }
         /* Finished only if every message is, and the agent isn't still working. */
@@ -3779,7 +3779,7 @@ static void check_turn(void)
         }
         /* Wait as long as the agent says it's working; the turn cap still applies. */
         if (t - s_turn.chat_us > (text ? TEXT_REPLY_TIMEOUT_US : REPLY_TIMEOUT_US) && !s_turn.agent_busy) {
-            turn_fail("NO REPLY FROM MUSE");
+            turn_fail("NO REPLY FROM SERVICE");
         }
         return;
     }
@@ -3920,7 +3920,7 @@ static bool stream_end(stream_t *s, bool ok)
 #if CONFIG_MUSE_RESEND_NOTES
             s_turn.note_status = s->status;
 #endif
-            turn_fail("MUSE DIDN'T TAKE IT");
+            turn_fail("SERVICE DIDN'T TAKE IT");
         } else if (s_turn.user_ids[0][0] && !follow_made_side_chat()) {
             /* Muse has the message (MUSE_CHAT_EV_SENT went): only its reply is lost with the connection. */
             return false;
@@ -3934,7 +3934,7 @@ static bool stream_end(stream_t *s, bool ok)
         cJSON *response = cJSON_Parse(s->line);
         bool saved = ok && !s->overflow && muse_options_state_response(s_option_save, response);
         muse_options_result(s_option_save->generation, MUSE_OPTIONS_SELECTED, saved,
-                            saved ? "" : "Answer sent. Check selection in the Muse app.");
+                            saved ? "" : "Answer sent. Check selection in the companion app.");
         cJSON_Delete(response);
         close_stream(s);
         break;
@@ -4569,7 +4569,7 @@ static void drop_connection(const char *why)
     disconnect(why);
     s_auto_next_us = now_us() + s_auto_backoff_us;
     if (in_turn) {
-        turn_fail("LOST CONNECTION TO MUSE");
+        turn_fail("LOST CONNECTION TO SERVICE");
     }
     if (device != NOISE_DEVICE_KEY_AUTH_OK && device != NOISE_DEVICE_KEY_AUTH_CLOSED) {
         /* 4403 also covers a stale bearer: fetch fresh credentials next time. */
@@ -4639,7 +4639,7 @@ static void dictate_begin(uint32_t gen)
     s_turn.dict_id = open_stream(K_DICT, "POST", path, nullptr, "application/x-ndjson", nullptr, false);
     if (!s_turn.dict_id) {
         disconnect("dictation open failed");
-        turn_fail("CAN'T REACH MUSE");
+        turn_fail("CAN'T REACH SERVICE");
         return;
     }
     s_turn.phase = P_LISTEN;
@@ -4778,7 +4778,7 @@ static void handle(const cmd_t &cmd)
         bool saving = false;
         for (const auto &stream : s_streams) if (stream.kind == K_OPTION_STATE) saving = true;
         if (cmd.gen != s_gen.load() || s_turn.phase != P_IDLE || call_busy() || saving) {
-            muse_options_result(s_option_send->generation, MUSE_OPTIONS_READY, false, "Muse is busy. Try again.");
+            muse_options_result(s_option_send->generation, MUSE_OPTIONS_READY, false, "Service is busy. Try again.");
             ev_t ev = {};
             ev.type = MUSE_CHAT_EV_ERROR;
             ev.gen = cmd.gen;
@@ -4786,7 +4786,7 @@ static void handle(const cmd_t &cmd)
             break;
         }
         if (!s_connected) {
-            muse_options_result(s_option_send->generation, MUSE_OPTIONS_STALE, false, "Reconnect and continue in the Muse app.");
+            muse_options_result(s_option_send->generation, MUSE_OPTIONS_STALE, false, "Reconnect and continue in the companion app.");
             ev_t ev = {};
             ev.type = MUSE_CHAT_EV_ERROR;
             ev.gen = cmd.gen;
@@ -4794,7 +4794,7 @@ static void handle(const cmd_t &cmd)
             break;
         }
         if (!turn_start(cmd.gen, false)) {
-            muse_options_result(s_option_send->generation, MUSE_OPTIONS_STALE, false, "Reconnect and continue in the Muse app.");
+            muse_options_result(s_option_send->generation, MUSE_OPTIONS_STALE, false, "Reconnect and continue in the companion app.");
             break;
         }
         /* While turn_start() checked the connection, the question may have
@@ -4807,13 +4807,13 @@ static void handle(const cmd_t &cmd)
                        now.status != MUSE_OPTIONS_SENDING;
         if (changed || cmd.gen != s_gen.load()) {
             if (!changed) {
-                muse_options_result(s_option_send->generation, MUSE_OPTIONS_READY, false, "Muse is busy. Try again.");
+                muse_options_result(s_option_send->generation, MUSE_OPTIONS_READY, false, "Service is busy. Try again.");
             }
             ev_t ev = {};
             ev.type = MUSE_CHAT_EV_ERROR;
             ev.gen = cmd.gen;
             if (changed && now.status == MUSE_OPTIONS_UNCERTAIN) {
-                strlcpy(ev.text, "LOST CONNECTION TO MUSE", sizeof(ev.text));
+                strlcpy(ev.text, "LOST CONNECTION TO SERVICE", sizeof(ev.text));
             }
             xQueueSend(s_events, &ev, 0);
             break;
@@ -5302,7 +5302,7 @@ extern "C" void muse_chat_text_turn(char *text)
 {
     cmd_t cmd{ CMD_TEXT, 0, text };
     if (!s_cmds || !muse_chat_configured()) {
-        muse_chat_console("error", "MUSE NOT SET UP", nullptr);
+        muse_chat_console("error", "SERVICE NOT SET UP", nullptr);
         free(text);
     } else if (xQueueSend(s_cmds, &cmd, pdMS_TO_TICKS(1000)) != pdTRUE) {
         muse_chat_console("error", "BUSY", nullptr);
@@ -5315,10 +5315,10 @@ extern "C" void muse_chat_ui_text_turn(char *text)
 {
     cmd_t cmd{ CMD_UI_TEXT, 0, text };
     if (!s_cmds || !muse_chat_configured()) {
-        muse_chat_console("error", "MUSE NOT SET UP", nullptr);
+        muse_chat_console("error", "SERVICE NOT SET UP", nullptr);
         muse_state_set_asleep(false);
         muse_state_set_mode(MUSE_MODE_ERROR);
-        muse_state_set_caption("MUSE NOT SET UP");
+        muse_state_set_caption("SERVICE NOT SET UP");
         free(text);
     } else if (xQueueSend(s_cmds, &cmd, pdMS_TO_TICKS(1000)) != pdTRUE) {
         muse_chat_console("error", "BUSY", nullptr);

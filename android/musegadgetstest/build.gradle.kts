@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Muse Gadgets Test, for Android Studio and Gradle. Plain Java on framework
+// Gadget Test, for Android Studio and Gradle. Plain Java on framework
 // APIs, with no dependencies. The sources
 // stay where build.sh (the Gradle-free build) finds them. The optional encoders' native libraries (jni/build.sh,
 // jni/build_vpx.sh) are packed from LIB_DIR: the environment variable, or

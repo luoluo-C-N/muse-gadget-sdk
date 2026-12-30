@@ -926,7 +926,7 @@ test("a token send reads on past a framing error, logs it, and says Done", async
   await el("token").dispatch("input");
   picks.push(port);
   await el("send-token").click();
-  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the Muse app.");
+  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the companion app.");
   assert.equal(port.closes, 1);
   let saved;
   URL.createObjectURL = (blob) => { saved = blob; return "blob:log"; };
@@ -978,7 +978,7 @@ test("a token send logs its first three recoverable read errors, then how many m
   await el("token").dispatch("input");
   picks.push(port);
   await el("send-token").click();
-  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the Muse app.");
+  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the companion app.");
   let saved;
   URL.createObjectURL = (blob) => { saved = blob; return "blob:log"; };
   URL.revokeObjectURL = () => {};
@@ -988,7 +988,7 @@ test("a token send logs its first three recoverable read errors, then how many m
   assert.match(text, /\[token\] 1 more read error, read on the same way/);
 });
 
-const STALLED = "The gadget stored your token, but the serial port is stuck. Unplug the gadget to release it, then plug it back in and set it up in the Muse app.";
+const STALLED = "The gadget stored your token, but the serial port is stuck. Unplug the gadget to release it, then plug it back in and set it up in the companion app.";
 
 test("a paced retry stuck as the first command's ok arrives shows Done at once, then that the port is stuck, with the port controls off until the write settles", async (t) => {
   await idle();
@@ -1030,7 +1030,7 @@ test("a paced retry stuck as the first command's ok arrives shows Done at once, 
   assert.deepEqual(sizes, [32, 29, 32], "the commands go out paced");
   port.controller.enqueue(new TextEncoder().encode("@sdk_token ok\r\n"));   // the first command's answer, late
   await until(() => el("token-status").className === "status ok", "the answer is shown");
-  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the Muse app.");
+  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the companion app.");
   assert.equal(port.closing, null, "before the send has let the port go");
   await until(() => el("token-status").textContent === STALLED, "at the deadline, the stuck port is told");
   assert.equal(el("token-status").className, "status error");
@@ -1041,7 +1041,7 @@ test("a paced retry stuck as the first command's ok arrives shows Done at once, 
   port.closing();
   await sending;
   for (const id of PORT_CONTROLS) assert.equal(el(id).disabled, false, `${id} comes back once the port has closed`);
-  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the Muse app.");
+  assert.equal(el("token-status").textContent, "Done. The gadget restarts with your token; set it up in the companion app.");
 });
 
 // Runs an install through its version read back, with no checks. Resolves once the
@@ -1148,7 +1148,7 @@ test("after an install, an answer during a stuck write says Done at once, then t
   await until(() => finishWrite, "the token goes out");
   port.controller.enqueue(new TextEncoder().encode("@sdk_token ok\r\n"));
   await until(() => el("install-status").className === "status ok", "the answer is shown");
-  assert.equal(el("install-status").textContent, "Done. The gadget runs 1.0.0 and restarts with your token; set it up in the Muse app.");
+  assert.equal(el("install-status").textContent, "Done. The gadget runs 1.0.0 and restarts with your token; set it up in the companion app.");
   await until(() => el("install-status").textContent === STALLED, "at the deadline, the stuck port is told");
   await redraw();
   assert.equal(el("board").disabled, true, "the stuck write still holds the port");
@@ -1157,7 +1157,7 @@ test("after an install, an answer during a stuck write says Done at once, then t
   port.closing();
   await closed;
   assert.equal(el("board").disabled, false);
-  assert.equal(el("install-status").textContent, "Done. The gadget runs 1.0.0 and restarts with your token; set it up in the Muse app.");
+  assert.equal(el("install-status").textContent, "Done. The gadget runs 1.0.0 and restarts with your token; set it up in the companion app.");
 });
 
 test("a refusal during a stuck write stays in view past the deadline, with the unplug advice after it, for Send token and after an install", async (t) => {

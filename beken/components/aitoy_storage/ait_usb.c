@@ -342,7 +342,7 @@ static void m_stall(void *c)
 }
 
 static const ait_msc_io_t s_msc_io = {
-	m_blocks, m_read, m_write, m_sync, m_eject, m_send, m_recv, m_stall, NULL, "Muse", "Gadget AIT1 SD", "0100",
+	m_blocks, m_read, m_write, m_sync, m_eject, m_send, m_recv, m_stall, NULL, "Gadget", "AIT1 SD", "0100",
 };
 
 /* ---- descriptors ---- */
@@ -378,7 +378,7 @@ static void build_descriptors(void)
 	U.desc[n++] = USB_DESCRIPTOR_TYPE_STRING;
 	U.desc[n++] = 0x09;
 	U.desc[n++] = 0x04;
-	n += put_string(U.desc + n, "Muse Gadgets");
+	n += put_string(U.desc + n, "Gadget");
 	n += put_string(U.desc + n, name);
 	n += put_string(U.desc + n, serial);
 	U.desc[n] = 0;

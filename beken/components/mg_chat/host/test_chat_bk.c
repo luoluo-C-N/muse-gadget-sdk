@@ -216,7 +216,7 @@ int main(int argc, char **argv)
 	CHECK(caption[0], "the former owner's first page on the eye");
 	int clears = caption_clears;
 	owner_gen++;
-	on_event(NULL, MGCH_EV_ERROR, "CAN'T REACH MUSE");
+	on_event(NULL, MGCH_EV_ERROR, "CAN'T REACH SERVICE");
 	int shown = captions_shown;
 	last_state = -1;
 	now += 100;

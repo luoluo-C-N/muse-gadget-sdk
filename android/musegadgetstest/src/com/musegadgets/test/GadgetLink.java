@@ -574,7 +574,7 @@ final class GadgetLink extends VideoLink {
                 g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH);
                 return;
             }
-            /* Another app on the same connection (the Muse app's gadget
+            /* Another app on the same connection (the companion app's gadget
              * service) can drop it to a 30 ms interval, which halves what the
              * link carries: while streaming, ask for the fast one again. */
             long now = SystemClock.elapsedRealtime();

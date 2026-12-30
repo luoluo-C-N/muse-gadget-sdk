@@ -1553,7 +1553,7 @@ static bool begin_call(uint32_t gen)
     s_stop_drain_until = 0;
     s_stop_ended = false;
     if (!muse_session_call_connect()) {
-        emit(MUSE_VOICE_CALL_EV_ENDED, muse_chat_configured() ? "CAN'T REACH MUSE" : "MUSE NOT SET UP");
+        emit(MUSE_VOICE_CALL_EV_ENDED, muse_chat_configured() ? "CAN'T REACH SERVICE" : "SERVICE NOT SET UP");
         return true;
     }
     if (s_end_gen.load() == gen || s_quit.load()) {

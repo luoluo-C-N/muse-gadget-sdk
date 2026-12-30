@@ -2298,7 +2298,7 @@ static char *build_register_json(void) {
                  "is drawn. Hides the "
 #if CONFIG_HOMEHUB_LED_BACKEND_MUSE
                  "avatar until display.show_animation, a tap or the talk button. "
-                 "Some Muse screens are round and cut off the corners, so keep "
+                 "Some gadget screens are round and cut off the corners, so keep "
                  "the subject in the middle. A JPEG as large as the screen "
                  "looks best.",
 #else
@@ -2561,7 +2561,7 @@ static char *build_register_json(void) {
 
 #if CONFIG_MUSE_WAKEWORD_ENABLE
     add_command(commands, "wakeword.disable",
-                "Turn off hands-free \"Hey Muse\" listening at once, ending any "
+                "Turn off hands-free wake word listening at once, ending any "
                 "hands-free voice note in progress. Only someone at the device "
                 "can turn it back on. Kept across restarts. Returns enabled and "
                 "listening (both false).",

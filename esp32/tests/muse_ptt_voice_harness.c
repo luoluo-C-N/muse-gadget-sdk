@@ -433,7 +433,7 @@ size_t muse_chat_turn_read(int16_t *p,size_t n,int ms) {
     (void)ms;
     if (scenario==92) {   /* the turn fails a few polls in, before Muse has the note */
         static int reads;
-        if (++reads==3) { chat_end=MUSE_CHAT_EV_ERROR; chat_end_text="LOST CONNECTION TO MUSE"; }
+        if (++reads==3) { chat_end=MUSE_CHAT_EV_ERROR; chat_end_text="LOST CONNECTION TO SERVICE"; }
         return 0;
     }
     if (!ring_script) return 0;
@@ -457,7 +457,7 @@ size_t muse_chat_turn_read(int16_t *p,size_t n,int ms) {
         } else if (after_call > 20) chat_end=MUSE_CHAT_EV_DONE;
     } else {
         chat_end=scenario==145 ? MUSE_CHAT_EV_ERROR : MUSE_CHAT_EV_DONE;
-        chat_end_text=scenario==144 ? "REPLY INCOMPLETE" : scenario==145 ? "LOST CONNECTION TO MUSE" : "";
+        chat_end_text=scenario==144 ? "REPLY INCOMPLETE" : scenario==145 ? "LOST CONNECTION TO SERVICE" : "";
     }
     return 0;
 }
@@ -573,7 +573,7 @@ muse_voice_call_ev_t muse_voice_call_event_detail(char *p,size_t n,bool *local) 
     if (!ready_event && frame>=2) { ready_event=true; return MUSE_VOICE_CALL_EV_READY; }
     if(scenario==141) {
         if(tail_reads==150 && !ended_event) {
-            ended_event=true; snprintf(p,n,"MUSE ENDED THE CALL"); return MUSE_VOICE_CALL_EV_ENDED;
+            ended_event=true; snprintf(p,n,"SERVICE ENDED THE CALL"); return MUSE_VOICE_CALL_EV_ENDED;
         }
         return MUSE_VOICE_CALL_EV_NONE;
     }
@@ -1977,7 +1977,7 @@ int main(int argc,char **argv) {
             queue.n=0;
             static const int64_t waits[]={15,30,60,60,60,60,60,60,60,60};
             for(int i=0;i<10;i++) {
-                script(MUSE_CHAT_EV_ERROR,MUSE_CHAT_FAIL_RETRY,"CAN'T REACH MUSE");
+                script(MUSE_CHAT_EV_ERROR,MUSE_CHAT_FAIL_RETRY,"CAN'T REACH SERVICE");
                 assert(!send_held(i%2));
                 assert(s_held_count==1 && s_held[0].tries==i+2);
                 assert(s_next_send_us==clock_us+waits[i]*1000000);
@@ -1995,12 +1995,12 @@ int main(int argc,char **argv) {
         if(scenario==212) {
             /* Refused, or up whole and unacknowledged: dropped, and the screen says so. */
             static const struct { muse_chat_fail_t fail; bool asleep; const char *caption; } ways[]={
-                {MUSE_CHAT_FAIL_REFUSED,false,"MUSE DIDN'T TAKE IT"},
+                {MUSE_CHAT_FAIL_REFUSED,false,"SERVICE DIDN'T TAKE IT"},
                 {MUSE_CHAT_FAIL_UNKNOWN,true,MAY_HAVE_IT},
             };
             for(int i=0;i<2;i++) {
                 REC(5,true); hold_rec(true);
-                script(MUSE_CHAT_EV_ERROR,ways[i].fail,"MUSE DIDN'T TAKE IT");
+                script(MUSE_CHAT_EV_ERROR,ways[i].fail,"SERVICE DIDN'T TAKE IT");
                 assert(!send_held(ways[i].asleep));
                 assert(!s_held_count && !strcmp(caption,ways[i].caption));
             }
@@ -2016,13 +2016,13 @@ int main(int argc,char **argv) {
             /* After the release: kept only if Muse can't have it. */
             static const struct { bool live; muse_chat_fail_t fail; int held; const char *caption; } ways[]={
                 {true,MUSE_CHAT_FAIL_UNKNOWN,0,MAY_HAVE_IT},
-                {true,MUSE_CHAT_FAIL_REFUSED,0,"MUSE DIDN'T TAKE IT"},
+                {true,MUSE_CHAT_FAIL_REFUSED,0,"SERVICE DIDN'T TAKE IT"},
                 {true,MUSE_CHAT_FAIL_RETRY,1,"Saved, will try again"},
                 {false,MUSE_CHAT_FAIL_NONE,2,"Saved, sends when online"},
             };
             for(int i=0;i<4;i++) {
                 REC(5,ways[i].live);
-                if(ways[i].live) script(MUSE_CHAT_EV_ERROR,ways[i].fail,"LOST CONNECTION TO MUSE");
+                if(ways[i].live) script(MUSE_CHAT_EV_ERROR,ways[i].fail,"LOST CONNECTION TO SERVICE");
                 assert(!finish_note());
                 assert(!s_rec && s_held_count==ways[i].held && !strcmp(caption,ways[i].caption));
             }
@@ -3307,7 +3307,7 @@ int main(int argc,char **argv) {
         static const struct { muse_chat_ev_t ev; const char *text; } ways[] = {
             {MUSE_CHAT_EV_DONE, ""},
             {MUSE_CHAT_EV_DONE, "REPLY INCOMPLETE"},
-            {MUSE_CHAT_EV_ERROR, "NO REPLY FROM MUSE"},
+            {MUSE_CHAT_EV_ERROR, "NO REPLY FROM SERVICE"},
         };
         for (size_t i=0; i<sizeof(ways)/sizeof(ways[0]); i++) {
             chat_end=ways[i].ev; chat_end_text=ways[i].text;
@@ -4189,8 +4189,8 @@ int main(int argc,char **argv) {
             assert(mg_begins == 1 && mg_ends == 1 && mg_begun == r && mg_frames > 0 && !starts && !notes);
         } else if (nowhere) {
             /* No link at all: open the app. */
-            if (strcmp(caption, "Open Muse app")) fprintf(stderr, "%d: caption '%s'\n", scenario, caption);
-            assert(!mg_begins && !starts && !notes && !strcmp(caption, "Open Muse app"));
+            if (strcmp(caption, "Open companion app")) fprintf(stderr, "%d: caption '%s'\n", scenario, caption);
+            assert(!mg_begins && !starts && !notes && !strcmp(caption, "Open companion app"));
         } else {
             /* Wi-Fi: Muse's realtime voice takes the press, as on a build without BLE. */
             assert(!mg_begins);

@@ -248,7 +248,7 @@ class PrinterTest(unittest.TestCase):
         p = chat.Printer(out)
         for f in ({"type": "text", "msg": 0, "text": "First"},
                   {"type": "text", "msg": 1, "text": "Second"},
-                  {"type": "error", "text": "CAN'T REACH MUSE"}):
+                  {"type": "error", "text": "CAN'T REACH SERVICE"}):
             p.feed(f)
         self.assertEqual(out.getvalue(), "First")
         p.finish()

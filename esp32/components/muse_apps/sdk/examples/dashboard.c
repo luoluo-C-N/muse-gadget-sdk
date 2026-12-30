@@ -122,7 +122,7 @@ GADGET_EXPORT(on_start) void on_start(void)
     ui_set(reply_label, P_FLEX_GROW, 1);
     ui_set(reply_label, P_LONG_MODE, LONG_DOTS);
     ui_set(reply_label, P_TEXT_FONT, FONT_14);
-    ui_set_text(reply_label, P_TEXT, "Ask Muse something");
+    ui_set_text(reply_label, P_TEXT, "Ask the service something");
 
     ask_button = ui_create(W_BUTTON, col);
     ui_on(ask_button, UI_CLICKED);

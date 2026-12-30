@@ -53,8 +53,8 @@ typedef struct cJSON cJSON;
 #define FACE_JPEG_MAX     40960
 #define FACE_ETAG_MAX     96
 #define FACE_NAME_MAX     48      /* bytes, UTF-8, the label's whole */
-#define FACE_NAME_DEFAULT "My Muse"
-#define FACE_PIXEL_NAME   "Pixel Muse"
+#define FACE_NAME_DEFAULT "My Avatar"
+#define FACE_PIXEL_NAME   "Pixel Avatar"
 /* GET /identity's reply is about 3 KB (the ESP32's Wi-Fi session reads the
  * same); more than this isn't kept. */
 #define FACE_IDENTITY_MAX 8192
@@ -303,7 +303,7 @@ bool face_avatar_shown(face_pick_t pick, bool have_picture);
  * trimmed to the label (whitespace and control characters out, cut at a UTF-8
  * boundary). False if there's none. */
 bool face_identity_name(const char *json, size_t len, char *out, size_t cap);
-/* The label to show: the stored name, or "My Muse". */
+/* The label to show: the stored name, or "My Avatar". */
 const char *face_label(const char *stored_name);
 
 /* The Muse's own avatar, the face's stand-in while face.jpg isn't there:

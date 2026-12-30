@@ -43,7 +43,7 @@ def patch(rel, edits):
 patch("vp8/encoder/mcomp.c", [(
     """#define IFMVCV(r, c, s, e) \\
   if (c >= minc && c <= maxc && r >= minr && r <= maxr) s else e;""",
-    """/* Muse gadgets (jni/libvpx_mg.py): 1 keeps the search off positions with
+    """/* gadgets (jni/libvpx_mg.py): 1 keeps the search off positions with
  * both components fractional (one interpolation pass in the decoder). */
 int vp8_mg_mvcheap = 0;
 #define IFMVCV(r, c, s, e)                                            \\
@@ -67,7 +67,7 @@ patch("vp8/encoder/onyx_if.c", [(
       vp8cx_set_alt_lf_level(cpi, cm->filter_level);
     }"""), (
     """void vp8_loopfilter_frame(VP8_COMP *cpi, VP8_COMMON *cm) {""",
-    """/* Muse gadgets (jni/libvpx_mg.py): -1 libvpx's loop filter level, else at
+    """/* gadgets (jni/libvpx_mg.py): -1 libvpx's loop filter level, else at
  * most this (0: off). */
 int vp8_mg_lf_max = -1;
 

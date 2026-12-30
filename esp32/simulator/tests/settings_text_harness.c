@@ -228,7 +228,7 @@ void muse_passcode_ui_flow(muse_pass_flow_t flow, void (*done)(bool changed)) { 
 bool muse_link_face_available(void) { return sweep; }
 bool muse_link_face_size_small(void) { SWEEP_ONLY(); return false; }
 void muse_link_face_size_set(bool small) { (void)small; abort(); }
-void muse_link_face_label(char *out, size_t cap) { SWEEP_ONLY(); strlcpy(out, "My Muse", cap); }
+void muse_link_face_label(char *out, size_t cap) { SWEEP_ONLY(); strlcpy(out, "My Avatar", cap); }
 void muse_link_face_pick(bool avatar) { (void)avatar; abort(); }
 bool muse_link_face_avatar_picked(void) { SWEEP_ONLY(); return true; }
 bool muse_link_image_test(void) { return false; }
@@ -614,8 +614,8 @@ int main(int argc, char **argv)
         lv_obj_send_event(row_card(s_avatar_source),LV_EVENT_CLICKED,NULL);
         tick_avatar();assert(avatar_source==MUSE_AVATAR_PERSONAL);
         assert(!lv_obj_has_state(s_avatar_refresh,LV_STATE_DISABLED));
-        assert(!strcmp(lv_label_get_text(s_avatar_source),"My Muse"));
-        const char *states[]={"Up to date","Using saved avatar","Up to date (not saved)","Waiting for Muse"};
+        assert(!strcmp(lv_label_get_text(s_avatar_source),"My Avatar"));
+        const char *states[]={"Up to date","Using saved avatar","Up to date (not saved)","Waiting for service"};
         for(size_t i=0;i<sizeof(states)/sizeof(states[0]);i++) {
             avatar_status_text=states[i];tick_avatar();lv_obj_update_layout(s_avatar);
             if (stacked_rows()) info_in(s_avatar_status,"Status",states[i]);

@@ -82,7 +82,7 @@ The existing `install` command validates and installs both pack versions. It req
 ## Install a Local Pixel Pack
 
 Compile local images or animation clips with the SDK-root converter. This path
-does not read a My Muse image or contact a server:
+does not read a My Avatar image or contact a server:
 
 ```sh
 python -m avatar_pixel compile-actions --output /private/local.mspix \
@@ -100,18 +100,18 @@ header CRC. It checks the pack again before transfer. Version 1 and version 2
 packs use the same parser, cache replacement, playback and default avatar
 fallback as the existing pack source.
 
-Open **Settings > Avatar > Source**. Select **Built-in**, **My Muse**, or
+Open **Settings > Avatar > Source**. Select **Built-in**, **My Avatar**, or
 **Local Pixel Pack**. Selecting **Local Pixel Pack** also turns the pixel
 appearance on. If the local pack is unavailable, the gadget shows the
 built-in avatar.
 
 Over USB, `pixel.source=local` selects the local pack. Use
-`pixel.source=avatar` to return to the previous Built-in or My Muse selection.
+`pixel.source=avatar` to return to the previous Built-in or My Avatar selection.
 Neither command changes the pixel appearance that `pixel.on` and `pixel.off`
 set.
 A local pack uses its own cache file and does not depend on
-My Muse, the avatar source setting, a network connection or a My Muse image.
-**Clear saved avatar** removes the local pack with the My Muse avatar, and so
+My Avatar, the avatar source setting, a network connection or a My Avatar image.
+**Clear saved avatar** removes the local pack together with the My Avatar image, and so
 does unpairing.
 The gadget creates a random identifier for each completed pairing. It keeps
 that identifier across reboots and token refreshes. A new pairing gets a new
@@ -137,7 +137,7 @@ These are serial maintenance commands, not unauthenticated network endpoints:
 >pixel.abort
 ```
 
-`pixel` reports numeric pack/cache/upload counters and matching state, never pairing credentials. `pixel.on/off` persists the local appearance selection with readback; normal rendering remains the default until explicitly enabled. Select My Muse as the avatar source for the pixel pack; Built-in still selects the existing local procedural character. Use `install --no-enable` to stage a pack without changing the current style. The helper preserves an exported A8 plane through compilation; `pixel.image_alpha` describes alpha availability and byte counts from the actual pinned image, while legacy `pixel.image` remains RGB-only. The speaker/mute button and existing captions, touch controls and volume gestures are unchanged.
+`pixel` reports numeric pack/cache/upload counters and matching state, never pairing credentials. `pixel.on/off` persists the local appearance selection with readback; normal rendering remains the default until explicitly enabled. Select My Avatar as the avatar source for the pixel pack; Built-in still selects the existing local procedural character. Use `install --no-enable` to stage a pack without changing the current style. The helper preserves an exported A8 plane through compilation; `pixel.image_alpha` describes alpha availability and byte counts from the actual pinned image, while legacy `pixel.image` remains RGB-only. The speaker/mute button and existing captions, touch controls and volume gestures are unchanged.
 
 The installer bounds the entire pack to 64 KiB and every chunk to 600 bytes. It validates the paired owner, the current still's content key, palette/indices/alpha, dimensions, capability mask and CRCs before atomic file replacement. Incomplete/invalid candidates leave the previous good pack intact. Staging expires after 30 seconds without progress and abort releases its memory.
 

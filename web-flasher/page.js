@@ -35,7 +35,7 @@ import {
 // masks secrets. Status lines go in as shown, in the page's language.
 const log = createSessionLog();
 log.teeConsole();
-log.add("page", `Muse Gadget Web Flasher, ${navigator.userAgent}`);
+log.add("page", `Gadget Web Flasher, ${navigator.userAgent}`);
 
 const $ = (id) => document.getElementById(id);
 
@@ -918,7 +918,7 @@ const renderSettings = () => {
     const { name, fw, wifi } = confirmed.device;
     const unknown = message("settings.unknown");
     $("settings-device").textContent = t("settings.device", {
-      board: confirmed.board, name: name || "Muse Gadget", fw: fw || unknown, wifi: wifi?.state || unknown,
+      board: confirmed.board, name: name || "Gadget", fw: fw || unknown, wifi: wifi?.state || unknown,
     });
   }
   $("settings-rows").replaceChildren(

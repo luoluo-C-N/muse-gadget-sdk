@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 /*
- * libx264 for Muse Gadgets Test on iOS (the same settings as Android's
+ * libx264 for Gadget Test on iOS (the same settings as Android's
  * jni/mgx264.c): one I420 picture in, one Annex B access unit out, no delay
  * (zerolatency) unless the params ask for lookahead. Built by
  * native/build_x264.sh against your x264 checkout.
@@ -39,7 +39,7 @@ static void logcb(void *priv, int level, const char *fmt, va_list ap)
 {
     (void)priv;
     if (level <= X264_LOG_WARNING) {
-        fprintf(stderr, "MuseCam x264: ");
+        fprintf(stderr, "GadgetCam x264: ");
         vfprintf(stderr, fmt, ap);
     }
 }
@@ -98,7 +98,7 @@ void *mgx264_open(int w, int h, int fps, int kbps, const char *preset, const cha
             } else if (!strcmp(kv, "full-recon")) {
                 p->b_full_recon = eq ? atoi(eq + 1) : 1;   /* mgx264_recon_i420: the whole decoded picture */
             } else if (x264_param_parse(p, kv, eq ? eq + 1 : NULL) < 0) {
-                fprintf(stderr, "MuseCam x264: bad option %s\n", kv);
+                fprintf(stderr, "GadgetCam x264: bad option %s\n", kv);
             }
         }
         free(buf);

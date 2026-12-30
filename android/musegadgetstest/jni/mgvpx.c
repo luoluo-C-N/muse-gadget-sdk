@@ -15,7 +15,7 @@
  */
 
 /*
- * JNI wrapper around libvpx's VP8 encoder for Muse Gadgets Test
+ * JNI wrapper around libvpx's VP8 encoder for Gadget Test
  * (com.musegadgets.test.Vpx): one I420 picture in, one VP8 frame out,
  * no lag (no alt-ref, nothing held back). Built by jni/build_vpx.sh against
  * a static libvpx with jni/libvpx_mg.py's two encoder switches (the loop
@@ -30,7 +30,7 @@
 #include "vpx/vp8cx.h"
 #include "vpx/vpx_encoder.h"
 
-#define TAG "MuseCam"
+#define TAG "GadgetCam"
 
 /* jni/libvpx_mg.py adds these to libvpx's VP8 encoder. */
 extern int vp8_mg_lf_max;    /* -1: libvpx picks the loop filter level; else at most this (0: off) */

@@ -211,7 +211,7 @@ bool muse_link_sdk_token_changed(void) { return false; }
 bool muse_link_sdk_token_fp(unsigned *len, char hex[MUSE_LINK_FP_HEX]) { (void)len; (void)hex; return false; }
 bool muse_link_sdk_token_set(const char *token) { (void)token; return false; }
 const char *muse_link_state_name(muse_link_state_t state) { (void)state; return "Online"; }
-/* No device session in the simulator: no Ask Muse for an image test. */
+/* No device session in the simulator: no "Ask the service for an image" test. */
 bool muse_link_image_test(void) { return false; }
 /* A setup prompt takes the press; with the scenario's reconfirm=true it's a re-setup's prompt: one tap on its
  * Confirm control confirms (@confirm), a first setup or a re-setup alike; a tap anywhere else does nothing; the back
@@ -301,7 +301,7 @@ bool sim_stubs_face_load(const char *path)
 }
 
 bool muse_link_face_available(void) { return s_face_on; }
-void muse_link_face_label(char *out, size_t cap) { if (cap) snprintf(out, cap, "%s", s_face_on ? "My Muse" : ""); }
+void muse_link_face_label(char *out, size_t cap) { if (cap) snprintf(out, cap, "%s", s_face_on ? "My Avatar" : ""); }
 bool muse_link_face_avatar_picked(void) { return s_face_on && s_face_avatar; }
 void muse_link_face_pick(bool avatar)
 {

@@ -1348,7 +1348,7 @@ server-load decision this doesn't make.
 
 `MUSE_VIDEO=1 tools/muse/board.sh build|flash <board>` (overlay
 `devices/sdkconfig.muse-video`) adds video streaming (`CONFIG_MUSE_VIDEO`,
-`CONFIG_MUSE_VIDEO_WIFI`): Muse Gadgets Test (`../android/musegadgetstest` for
+`CONFIG_MUSE_VIDEO_WIFI`): Gadget Test (`../android/musegadgetstest` for
 Android, `../ios/musegadgetstest` for iPhone) on a phone on the same Wi-Fi streams
 its camera, or a clip, as H.264 or VP8
 (`CONFIG_MUSE_VIDEO_VP8`, on by default), and the board decodes it and
@@ -1552,8 +1552,8 @@ the design, the Wi-Fi protocol and the numbers.
   (hostile sizes, the port's guards, every band seam and scale drawn with
   guard bytes after each piece, every converter row written exactly),
   `tests/test_tinyh264_pie.py` and
-  `tests/test_libvpx_vp8.py`; on a board, with Muse Gadgets Test (Android:
-  `adb logcat -s MuseCam`; iPhone: Xcode's console).
+  `tests/test_libvpx_vp8.py`; on a board, with Gadget Test (Android:
+  `adb logcat -s GadgetCam`; iPhone: Xcode's console).
 - **Frame cropping:** an H.264 picture is its
   SPS's frame cropping window, all four offsets (crop units of 2 x 2 for the
   4:2:0 frames tinyh264 takes; `muse_h264_crop_window()` has the general
@@ -3220,7 +3220,7 @@ its constants.
   connection event (NOTIFY_TX-gated as reply audio's), 250 ms keepalive, a still UI stream silent
   (`mg_proto_video_tick`). The Phone camera item and `>video` / `>video=0` ask
   the BLE client for a stream too; `>video.itvl=N[,ce]` tunes the link a
-  stream asks for. The client is `../android/musegadgetstest` (Muse Gadgets Test,
+  stream asks for. The client is `../android/musegadgetstest` (Gadget Test,
   GadgetLink). The component README has the BLE specifics and numbers.
   The profile also takes UI streams (`../protocols/UI.md`: the panel's
   466 px one to one, one or two bands, frames on change, the link relaxed

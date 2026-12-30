@@ -414,7 +414,7 @@ static void t_pick_name_set(void)
     CHECK(face_identity_name(cut_at_space, strlen(cut_at_space), small, sizeof(small)) && !strcmp(small, "abcd"));
     const char *cut_after_space = "{\"result\":{\"name\":\"abc \xc3\xa9\xc3\xa9\"}}";   /* "abc " + half a char */
     CHECK(face_identity_name(cut_after_space, strlen(cut_after_space), small, sizeof(small)) && !strcmp(small, "abc"));
-    CHECK(!strcmp(face_label(""), "My Muse") && !strcmp(face_label("Mika"), "Mika"));
+    CHECK(!strcmp(face_label(""), "My Avatar") && !strcmp(face_label("Mika"), "Mika"));
     /* The Muse's avatar standing in for face.jpg: dark first, a JPEG rendition covering the panel, then the next down. */
     char url[FACE_AVATAR_URL_MAX];
 #define AV_ID(img, rend) "{\"ok\":true,\"result\":{\"name\":\"M\",\"avatar\":{\"image\":" img rend "}}}"

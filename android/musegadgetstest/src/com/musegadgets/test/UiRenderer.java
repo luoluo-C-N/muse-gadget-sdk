@@ -43,7 +43,7 @@ import java.nio.FloatBuffer;
  * when what it shows changes, so a still screen costs nothing here either.
  */
 final class UiRenderer {
-    private static final String TAG = "MuseCam";
+    private static final String TAG = "GadgetCam";
 
     interface Listener {
         /** A new picture, I420 at the output size; tNs: when the source's frame arrived (elapsedRealtimeNanos). */

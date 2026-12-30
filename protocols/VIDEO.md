@@ -18,7 +18,7 @@ limitations under the License.
 
 A phone streams H.264 (or VP8, below) to a gadget with a display; the
 gadget decodes it and draws it. This is the design note for anyone changing that path: the phone
-side (Muse Gadgets Test, for Android in `../android/musegadgetstest` and for iPhone in
+side (Gadget Test, for Android in `../android/musegadgetstest` and for iPhone in
 `../ios/musegadgetstest`: the same app, class for class), the wire (the frame format and,
 for Wi-Fi, the messages below) and the ESP32 side
 (`../xplat/tinyh264`, `components/muse/muse_video.c` and its
@@ -298,7 +298,7 @@ reach the viewer's eye removed before it is encoded.
   251-byte link packets, and a 512-byte write needs a third, 17-byte
   packet, which costs nearly a whole packet's airtime: measured on such a
   link, ~20% less throughput on an S22 (509 vs 418 kb/s raw; 341 vs
-  275 kb/s of video with two-way audio). Muse Gadgets Test writes up to
+  275 kb/s of video with two-way audio). Gadget Test writes up to
   495 (`--ei wmax` overrides).
 - **Credits:** the client keeps bytes in flight under the gadget's free
   buffer (buffer_update) and under about 120 ms of video (`air`, 3 KB at
@@ -388,7 +388,7 @@ buffers instead of three made no difference).
 
 ## Encoding clips (pre-recorded video)
 
-A clip (Muse Gadgets Test's samples: a few seconds of the Blender Foundation's
+A clip (Gadget Test's samples: a few seconds of the Blender Foundation's
 open movies, fetched when first played, `SampleClips.java`) is decoded
 once, area-averaged to the gadget's size, masked to its circle and encoded
 ahead of time (`ClipStreamer.java`): twice through one encoder, a keyed
@@ -457,7 +457,7 @@ VP8 is the second codec: no patent pool charges royalties for it, and
 libvpx, its reference code, is BSD-3-Clause with the WebM project's patent
 grant. A gadget built with `CONFIG_MUSE_VIDEO_VP8` (on with
 `CONFIG_MUSE_VIDEO`) lists it in hello, and the client picks it in start
-(Muse Gadgets Test: the Codec row, `--es codec vp8` on Android, `-codec vp8` on iPhone). Frames, bands, credits
+(Gadget Test: the Codec row, `--es codec vp8` on Android, `-codec vp8` on iPhone). Frames, bands, credits
 and keyframe requests work as with H.264; two bands are two VP8 streams.
 
 - **Decoder:** libvpx v1.16.0's (`../xplat/libvpx_vp8`), C only
@@ -546,7 +546,7 @@ decoded in time over BLE (750 kb/s in 24 ms); not yet measured over Wi-Fi.
 
 **Decoder-friendly motion vectors.** Most of what's left is motion
 compensation, and the positions with both components fractional cost the
-most (6-tap filters both ways). Muse Gadgets Test's x264 can keep its motion
+most (6-tap filters both ways). Gadget Test's x264 can keep its motion
 search off them (`mv-cheap=2`, added to x264 at build time by
 `../android/musegadgetstest/jni/x264_mvcheap.py`; on by default past 240 px):
 25% fewer decode instructions (10.3 -> 7.8 M at 480 px, 600 kb/s) for
@@ -566,8 +566,8 @@ experimental.
   options can do to the stack under the port),
   `test_tinyh264_pie.py` (the S31 SIMD model),
   `test_libvpx_vp8.py` (the VP8 decoder against libvpx's output).
-- **Live:** Muse Gadgets Test's screen and log (Android: `adb logcat -s
-  MuseCam`; iPhone: Xcode's console, or `MuseCam:` lines in the device log) show
+- **Live:** Gadget Test's screen and log (Android: `adb logcat -s
+  GadgetCam`; iPhone: Xcode's console, or `GadgetCam:` lines in the device log) show
   each second the send rate, frames in flight and queued, camera-to-encoder
   time, the gate and stall time, the gadget's shown/dropped/decode from its
   buffer messages, and capture-to-shown latency. The gadget logs its side

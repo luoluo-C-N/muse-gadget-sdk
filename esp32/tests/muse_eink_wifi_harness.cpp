@@ -376,7 +376,7 @@ int main(int argc, char **argv) {
         assert(SET_NOTE(note_text, "Phone connected\nPaired"));
         assert(!SET_NOTE(note_text, "Phone connected\nWaiting for pairing"));
         assert(SET_NOTE(note_text, ""));
-        assert(SET_NOTE(note_text, "Muse app: paired\nReady"));
-        assert(!SET_NOTE(note_text, "Muse app: paired\nBusy"));
+        assert(SET_NOTE(note_text, "Companion app: paired\nReady"));
+        assert(!SET_NOTE(note_text, "Companion app: paired\nBusy"));
     } else assert(false);
 }

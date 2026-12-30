@@ -402,10 +402,10 @@ static void threshold(void) {
 /* Turning with nothing to review says so, but not over an error caption. */
 static void nothing_to_review(void) {
     muse_review_init();
-    strcpy(caption, "CAN'T REACH MUSE");
+    strcpy(caption, "CAN'T REACH SERVICE");
     mode = MUSE_MODE_ERROR;
     input(MUSE_BTN_REVIEW_NEXT, 100);
-    assert(!strcmp(caption, "CAN'T REACH MUSE") && !muse_review_active());
+    assert(!strcmp(caption, "CAN'T REACH SERVICE") && !muse_review_active());
     mode = MUSE_MODE_IDLE;
     input(MUSE_BTN_REVIEW_NEXT, 200);
     assert(!strcmp(caption, "No reply yet"));

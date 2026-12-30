@@ -112,12 +112,12 @@ void muse_options_disconnected(void)
     if (!s_question) { portEXIT_CRITICAL(&s_lock); return; }
     if (s_question->status == MUSE_OPTIONS_SENDING) {
         s_question->status = MUSE_OPTIONS_UNCERTAIN;
-        snprintf(s_question->detail, sizeof(s_question->detail), "Check the Muse app before answering again.");
+        snprintf(s_question->detail, sizeof(s_question->detail), "Check the companion app before answering again.");
     } else if (s_question->status == MUSE_OPTIONS_READY || s_question->status == MUSE_OPTIONS_QUEUED) {
         s_question->status = MUSE_OPTIONS_STALE;
-        snprintf(s_question->detail, sizeof(s_question->detail), "Connection lost. Continue in the Muse app.");
+        snprintf(s_question->detail, sizeof(s_question->detail), "Connection lost. Continue in the companion app.");
     } else if (s_question->status == MUSE_OPTIONS_SELECTED && !s_question->saved) {
-        snprintf(s_question->detail, sizeof(s_question->detail), "Answer sent. Check selection in the Muse app.");
+        snprintf(s_question->detail, sizeof(s_question->detail), "Answer sent. Check selection in the companion app.");
     }
     s_question->revision = ++s_revision;
     portEXIT_CRITICAL(&s_lock);

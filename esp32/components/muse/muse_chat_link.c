@@ -58,7 +58,7 @@ static const char *TAG = "muse_chat_link";
 #define EV_TEXT 72
 /* A reply frame bigger than this board's session buffers: the session
  * reconnects, and the reply is in the Muse app. */
-#define TOO_LONG "REPLY TOO LONG: SEE MUSE APP"
+#define TOO_LONG "REPLY TOO LONG: SEE COMPANION APP"
 #define SEND_WAIT_MS 200               /* the press queues the pre-roll all at once */
 #define SETTLE_US 3000000               /* quiet after a reply before the turn ends */
 #define REPLY_TIMEOUT_US 60000000
@@ -1100,7 +1100,7 @@ static void on_ack(void)
     if (rx->status != 200 || rx->overflow) {
         ESP_LOGW(TAG, "chat/stream: %d", rx->status);
         fail(rx->status == MUSE_LINK_REQ_TOO_LARGE ? TOO_LONG
-             : rx->status < 0 ? "LOST CONNECTION TO MUSE" : "MUSE DIDN'T TAKE IT");
+             : rx->status < 0 ? "LOST CONNECTION TO SERVICE" : "SERVICE DIDN'T TAKE IT");
         return;
     }
     cJSON *root = cJSON_Parse(rx->body);
@@ -1112,7 +1112,7 @@ static void on_ack(void)
     cJSON_Delete(root);
     if (!s_turn.note_id[0]) {
         ESP_LOGW(TAG, "chat/stream ack without a message id");
-        fail("MUSE DIDN'T TAKE IT");
+        fail("SERVICE DIDN'T TAKE IT");
         return;
     }
     xSemaphoreTake(s_rx_lock, portMAX_DELAY);
@@ -1317,10 +1317,10 @@ static void on_row(row_t *r)
 
 static void subscription_error(int status)
 {
-    if (status == 403) fail("MUSE REPLY ACCESS DENIED (403)");
-    else if (status == 401) fail("MUSE REPLY AUTH REQUIRED (401)");
+    if (status == 403) fail("SERVICE REPLY ACCESS DENIED (403)");
+    else if (status == 401) fail("SERVICE REPLY AUTH REQUIRED (401)");
     else if (status == MUSE_LINK_REQ_TOO_LARGE) fail(TOO_LONG);
-    else if (status <= 0 || status == 200) fail("LOST CONNECTION TO MUSE");
+    else if (status <= 0 || status == 200) fail("LOST CONNECTION TO SERVICE");
     else {
         char why[EV_TEXT];
         snprintf(why, sizeof(why), "MUSE REPLY ERROR (HTTP %d)", status);
@@ -1398,7 +1398,7 @@ static void pump(void)
     }
     if (s_turn.phase != T_REPLY) {
         if (s_turn.phase == T_ACK && now - s_turn.t_end > REPLY_TIMEOUT_US) {
-            fail("NO REPLY FROM MUSE");
+            fail("NO REPLY FROM SERVICE");
         }
         return;
     }
@@ -1408,7 +1408,7 @@ static void pump(void)
             emit(MUSE_CHAT_EV_DONE, NULL);
         }
     } else if (now - s_turn.t_end > REPLY_TIMEOUT_US) {
-        fail(skipped_big ? "REPLY TOO LONG" : early_evicted ? "REPLY BUFFER LIMIT - TRY AGAIN" : "NO REPLY FROM MUSE");
+        fail(skipped_big ? "REPLY TOO LONG" : early_evicted ? "REPLY BUFFER LIMIT - TRY AGAIN" : "NO REPLY FROM SERVICE");
     }
 }
 
@@ -1428,7 +1428,7 @@ void muse_chat_status(muse_chat_status_t *out)
     out->vm_id[0] = '\0';   /* Home Link picks the VM */
     if (!muse_link_vm_linked()) {
         out->state = MUSE_CHAT_NOT_SET;
-        strlcpy(out->detail, "Pair in the Muse app", sizeof(out->detail));
+        strlcpy(out->detail, "Pair in the companion app", sizeof(out->detail));
     } else if (!muse_wifi_connected()) {
         out->state = MUSE_CHAT_OFFLINE;
         strlcpy(out->detail, "Waiting for Wi-Fi", sizeof(out->detail));
@@ -1512,7 +1512,7 @@ void muse_chat_turn_begin(void)
     size_t head_len = muse_note_head(head, sizeof(head), muse_chat_node_id());
     if (!head_len || !request(RX_NOTE, "POST", "/chat/stream", true, false)
         || !muse_link_req_send(s_stream[RX_NOTE], head, head_len, false, SEND_WAIT_MS)) {
-        fail("CAN'T REACH MUSE");
+        fail("CAN'T REACH SERVICE");
         return;
     }
     muse_chat_wav_header(s_turn.stage, MIC_RATE);
@@ -1540,7 +1540,7 @@ void muse_chat_turn_end(void)
 {
     if (s_turn.phase != T_TALKING) {
         /* Failed while recording: that error went to the recording caption. */
-        emit(MUSE_CHAT_EV_ERROR, s_turn.error[0] ? s_turn.error : "CAN'T REACH MUSE");
+        emit(MUSE_CHAT_EV_ERROR, s_turn.error[0] ? s_turn.error : "CAN'T REACH SERVICE");
         return;
     }
     if (guard_says_no()) {
@@ -1550,7 +1550,7 @@ void muse_chat_turn_end(void)
      * real-time audio upload. Queue it before the note's final body chunk. */
     if (!request(RX_SUB, "POST", "/chat/subscribe", true, false)
         || !muse_link_req_send(s_stream[RX_SUB], "{}", 2, true, SEND_WAIT_MS)) {
-        fail("CAN'T SUBSCRIBE TO MUSE");
+        fail("CAN'T SUBSCRIBE TO SERVICE");
         return;
     }
     if (!send_stage(true)) {

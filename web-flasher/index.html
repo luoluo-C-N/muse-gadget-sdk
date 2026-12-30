@@ -19,7 +19,7 @@ limitations under the License.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Muse Gadget Web Flasher</title>
+  <title>Gadget Web Flasher</title>
   <!-- Scripts come only from this site: the page takes the SDK token and
        drives the board over Web Serial. Styles: the page's own and ESP Web
        Tools' components. -->
@@ -151,14 +151,14 @@ limitations under the License.
 <body>
   <main>
     <header class="page-head">
-      <h1 data-i18n="page.title">Muse Gadget Web Flasher</h1>
+      <h1 data-i18n="page.title">Gadget Web Flasher</h1>
       <div class="lang" role="group" aria-label="Language" data-i18n-label="lang.label">
         <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
         <button type="button" data-lang="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
       </div>
     </header>
-    <p class="lede" data-i18n="page.lede">Flash the open source Muse Gadget firmware onto your ESP32 board, straight from Chrome or Edge on a desktop computer.</p>
+    <p class="lede" data-i18n="page.lede">Flash the open source gadget firmware onto your ESP32 board, straight from Chrome or Edge on a desktop computer.</p>
     <noscript>
       <p class="warning" lang="en">The web flasher needs JavaScript. Turn it on and use Chrome or Edge on a desktop computer.</p>
       <p class="warning" lang="ja">このWebフラッシャーにはJavaScriptが必要です。JavaScriptを有効にし、PCのChromeまたはEdgeをご利用ください。</p>
@@ -221,7 +221,7 @@ limitations under the License.
             <span slot="not-allowed" data-i18n="install.notAllowed">Web Serial needs a secure (https) connection.</span>
           </esp-web-install-button>
         </div>
-        <p class="note" data-i18n="install.note">Keep this tab in front while installing. Updating keeps your pairing, Wi-Fi settings and token. Once the firmware is written, the page checks the version the gadget runs, sends your token and says Done; then you set the gadget up in the Muse app.</p>
+        <p class="note" data-i18n="install.note">Keep this tab in front while installing. Updating keeps your pairing, Wi-Fi settings and token. Once the firmware is written, the page checks the version the gadget runs, sends your token and says Done; then you set the gadget up in the companion app.</p>
         <p class="note" data-i18n="install.dialogLanguage"></p>
         <p class="note" id="install-dialog-failed" hidden data-i18n="install.dialogFailed">The installer couldn't load, so this page can't install. Reload the page to try again.</p>
         <p id="install-status" class="status" role="status"></p>
@@ -247,7 +247,7 @@ limitations under the License.
 
     <details class="card" id="settings">
       <summary data-i18n="settings.summary">Device settings</summary>
-      <p class="note" data-i18n="settings.intro">Read a gadget's settings over USB and change them: screen and sound on boards with the Muse screen UI, and the "Hey Muse" wake word on boards that have one, running firmware from this page. Pick its port when asked. Nothing else on the gadget changes.</p>
+      <p class="note" data-i18n="settings.intro">Read a gadget's settings over USB and change them: screen and sound on boards with the gadget screen UI, and the wake word on boards that have one, running firmware from this page. Pick its port when asked. Nothing else on the gadget changes.</p>
       <div class="button-row">
         <button id="settings-connect" class="button secondary" data-i18n="settings.connect" disabled>Connect to gadget</button>
         <button id="settings-reload" class="button secondary" hidden data-i18n="settings.reload">Reload</button>
@@ -283,7 +283,7 @@ limitations under the License.
             </div>
             <label id="label-wake_word" for="set-wake_word" data-i18n="setting.wake_word">Wake word</label>
             <div id="control-wake_word" class="control">
-              <input id="set-wake_word" type="checkbox"> <span class="note" data-i18n="setting.wake_wordOn">Listen for "Hey Muse"</span>
+              <input id="set-wake_word" type="checkbox"> <span class="note" data-i18n="setting.wake_wordOn">Listen for the wake word</span>
             </div>
           </div>
         </fieldset>

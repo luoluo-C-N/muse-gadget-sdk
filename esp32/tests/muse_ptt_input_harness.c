@@ -831,13 +831,13 @@ int main(int argc,char **argv) {
         low_off(low,true,low,true);
         assert(fresh_n==2 && shutdown==1 && low_offs==1 && !powered_off && cancels==1 && runs_ended==1);
         assert(mode==MUSE_MODE_IDLE && !strcmp(caption,"Couldn't power off"));   /* in place of its "Goodbye!" */
-        cut_caption="NO REPLY FROM MUSE"; low_off(low,true,low,true); cut_caption=NULL;
-        assert(low_offs==1 && !strcmp(caption,"NO REPLY FROM MUSE"));   /* a newer caption stays */
+        cut_caption="NO REPLY FROM SERVICE"; low_off(low,true,low,true); cut_caption=NULL;
+        assert(low_offs==1 && !strcmp(caption,"NO REPLY FROM SERVICE"));   /* a newer caption stays */
         /* Refused by the cut's own check: called off as at the rechecks, its "Goodbye!" gone, the run ended. */
         cut_err=ESP_ERR_INVALID_STATE; low_off(low,true,low,true);
         assert(low_offs==1 && cancels==1 && runs_ended==1 && mode==MUSE_MODE_IDLE && !caption[0]);
-        cut_caption="NO REPLY FROM MUSE"; low_off(low,true,low,true); cut_caption=NULL; cut_err=ESP_FAIL;
-        assert(low_offs==1 && !strcmp(caption,"NO REPLY FROM MUSE"));   /* a newer caption stays */
+        cut_caption="NO REPLY FROM SERVICE"; low_off(low,true,low,true); cut_caption=NULL; cut_err=ESP_FAIL;
+        assert(low_offs==1 && !strcmp(caption,"NO REPLY FROM SERVICE"));   /* a newer caption stays */
         /* USB, the gauge back at 6 % or a failed read before the goodbye: nothing ends, and the warning goes. */
         muse_power_t before[]={usb,back,low};
         for(int i=0;i<3;i++) {

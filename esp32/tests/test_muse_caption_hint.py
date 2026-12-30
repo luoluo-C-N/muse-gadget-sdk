@@ -168,11 +168,11 @@ int main(int argc, char **argv) {
         assert(look() && strcmp(shown, "REPLY INCOMPLETE") == 0);
         assert(!look());
     } else if (test == 2) {   /* a plain caption set while the hint is being set wins */
-        preempt = "NO REPLY FROM MUSE";
+        preempt = "NO REPLY FROM SERVICE";
         muse_state_set_hint("HOLD LONGER TO TALK");
         assert(preempt == NULL);
         later(MUSE_HINT_MS * 3);
-        assert(look() && strcmp(shown, "NO REPLY FROM MUSE") == 0);
+        assert(look() && strcmp(shown, "NO REPLY FROM SERVICE") == 0);
     } else if (test == 3) {   /* a new hint restarts the clock (it runs from the first look) */
         muse_state_set_hint("SPEAKER ON");
         later(MUSE_HINT_MS - 1000);

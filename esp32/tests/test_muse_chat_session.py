@@ -427,7 +427,7 @@ static void capped_voice(bool partial) {
     check_turn();
     assert(s_turn.phase == P_IDLE && !console_events);
     if (!partial) { /* no reply at all: the turn fails instead of ending */
-        assert(fail_events == 1 && !strcmp(fail_text, "NO REPLY FROM MUSE") && !done_events);
+        assert(fail_events == 1 && !strcmp(fail_text, "NO REPLY FROM SERVICE") && !done_events);
         return;
     }
     assert(done_events == 1 && !fail_events);
@@ -709,7 +709,7 @@ static void detaches_only_while_muse_works() {
     assert(!s_turn.detached && !s_turn.nmsgs && s_turn.phase == P_WAIT_REPLY);
     clock_us = s_turn.chat_us + REPLY_TIMEOUT_US + 1;
     check_turn();
-    assert(fail_events == 1 && !strcmp(fail_text, "NO REPLY FROM MUSE") && !s_pending.active);
+    assert(fail_events == 1 && !strcmp(fail_text, "NO REPLY FROM SERVICE") && !s_pending.active);
     s_incoming_used = false;   /* no voice task plays late replies (Voice PE): it waits as before */
     begin();
     status("working");

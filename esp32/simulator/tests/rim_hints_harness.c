@@ -298,7 +298,7 @@ int main(int argc, char **argv)
         apart_labels(STATES[k].name);
         assert(labels >= 2);
         /* The home's set-up line: on one line as before upright, wrapped between the icons where a turn needs it. */
-        lv_obj_t *state = home && !STATES[k].paired ? find_label(lv_screen_active(), STATES[k].token ? "Open Muse app"
+        lv_obj_t *state = home && !STATES[k].paired ? find_label(lv_screen_active(), STATES[k].token ? "Open companion app"
                                                                                                      : "SDK token needed")
                                                     : NULL;
         assert(!home || STATES[k].paired || state);

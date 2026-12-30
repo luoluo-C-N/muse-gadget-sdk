@@ -15,7 +15,7 @@
  */
 
 /*
- * JNI wrapper around libx264 for Muse Gadgets Test's software encoder
+ * JNI wrapper around libx264 for Gadget Test's software encoder
  * (com.musegadgets.test.X264): one I420 picture in, one Annex-B access
  * unit out, no delay (zerolatency: no lookahead, no B frames, no frame
  * threads). Built by jni/build.sh against a static libx264.
@@ -29,7 +29,7 @@
 #include <android/log.h>
 #include <x264.h>
 
-#define TAG "MuseCam"
+#define TAG "GadgetCam"
 
 typedef struct {
     x264_t *enc;

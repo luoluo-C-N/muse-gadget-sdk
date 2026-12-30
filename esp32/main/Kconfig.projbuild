@@ -1139,15 +1139,15 @@ menu "ESP32 Device SDK"
             it on.
 
     config MUSE_SESSION_IMAGE
-        bool "display.show_image and the Ask Muse for an image test"
+        bool "display.show_image and the Ask the service for an image test"
         depends on HOMEHUB_DISPLAY_COMMANDS && HOMEHUB_LED_BACKEND_MUSE && MUSE_GADGET_BLE_SESSION
         default y
         help
-            A use case taught to Muse through the device session alone
+            A use case taught to the service through the device session alone
             (main/session_image.h): the gadget registers display.show_image
             (a picture from a file on the VM, shown for a few seconds, then
             back) on its own link.register, and Settings > Developer > Tests
-            > Ask Muse for an image (the console's img.ask) asks Muse in
+            > Ask the service for an image (the console's img.ask) asks the service in
             plain words, on the gadget's own session, to make a picture and
             show it here. Neither the phone app nor the server knows about
             it. BLE-only gadgets with the full UI.

@@ -4923,7 +4923,7 @@ static cJSON *wg1200_notify_command(cJSON *params) {
         return command_error("missing_param", "message is required");
     }
 
-    const char *title_str = "Muse Alert";
+    const char *title_str = "Gadget Alert";
     cJSON *title_item = params ? cJSON_GetObjectItem(params, "title") : NULL;
     if (title_item && !cJSON_IsNull(title_item)) {
         if (!cJSON_IsString(title_item) || !title_item->valuestring) {
@@ -7281,7 +7281,7 @@ static void log_banner(const esp_app_desc_t *app_desc) {
     ESP_LOGI(TAG, "  SDK token:  %s", token_fp_text(identity_sdk_token(), sdk_fp));
     if (identity_sdk_token_changed_since_pairing(NULL, 0)) {
         ESP_LOGW(TAG, "  Paired with another SDK token, not this one. Pair again in the "
-                      "Muse app to use it.");
+                      "companion app to use it.");
     }
     ESP_LOGI(TAG, "========================");
 }

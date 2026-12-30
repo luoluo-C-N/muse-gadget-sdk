@@ -94,7 +94,7 @@ static uint32_t s_slider_touched;
 static int s_line_y;
 static int s_line_caps_top;   /* the state line's capitals' top */
 static uint32_t s_line_color = UINT32_MAX;   /* its color as last set (a rebuild resets it) */
-static lv_obj_t *s_state;     /* not set up: "Open Muse app" */
+static lv_obj_t *s_state;     /* not set up: "Open companion app" */
 static bool s_token = true;   /* a device token is stored (the last tick's) */
 
 static uint32_t s_caption_version;
@@ -197,7 +197,7 @@ void muse_home_geom(int w, int h, bool round, int corner_px, muse_home_geom_t *g
     }
     ym = nearbyint(ym * 2) / 2.0;
     g->muse_y = (int)floor(ym - h / 2.0 + 0.5);
-    /* Not set up: "Open Muse app" in the
+    /* Not set up: "Open companion app" in the
      * small role centered on the time's digits; the name on the date line. */
     g->state_caps = pr(19.0 / 466.0 * s);
     g->state_top = (int)floor(g->time_top + g->time_digits / 2.0 - g->state_caps / 2.0 + 0.5);
@@ -522,7 +522,7 @@ static void happy_tap(void)
     }
     muse_state_make_happy();
     if (!s_talks && muse_link_token_stored()) {
-        muse_state_set_caption("Open Muse app");   /* set up, the app not ready (not set up: the home says so) */
+        muse_state_set_caption("Open companion app");   /* set up, the app not ready (not set up: the home says so) */
     }
 }
 
@@ -865,7 +865,7 @@ static void on_call(lv_event_t *e)
     case LV_EVENT_RELEASED:
     case LV_EVENT_PRESS_LOST:
         if (s_call_press.down && !s_call_press.fired) {
-            muse_state_set_caption(call_ready() ? "Hold to call" : "Open Muse app");
+            muse_state_set_caption(call_ready() ? "Hold to call" : "Open companion app");
         }
         s_call_press.down = false;
         lv_obj_add_flag(s_call_ring, LV_OBJ_FLAG_HIDDEN);
@@ -958,7 +958,7 @@ void muse_home_build(lv_obj_t *face, const muse_home_geom_t *g)
     lv_obj_align(s_line, LV_ALIGN_TOP_MID, 0, line_top);
     s_line_y = line_top + lv_font_get_line_height(type->date) / 2 - s_h / 2;
 
-    /* Not set up: "Open Muse app" in the
+    /* Not set up: "Open companion app" in the
      * small role, dim, in the time's band; the device's name as the phone
      * lists it on the date line, in the info font, white. On the StopWatch
      * the date line runs into the rim key hints: the name sits just below
@@ -976,7 +976,7 @@ void muse_home_build(lv_obj_t *face, const muse_home_geom_t *g)
         lv_obj_set_style_text_align(s_state, LV_TEXT_ALIGN_CENTER, 0);
         lv_label_set_long_mode(s_state, LV_LABEL_LONG_MODE_WRAP);
         /* ...and the name starts 4 px below its last line, whichever it says (muse_home_tick) */
-        static const char *const SAYS[] = { "Open Muse app", "SDK token needed" };
+        static const char *const SAYS[] = { "Open companion app", "SDK token needed" };
         for (size_t i = 0; i < sizeof(SAYS) / sizeof(SAYS[0]); i++) {
             lv_point_t sz;
             lv_text_get_size(&sz, SAYS[i], type->small, 0, 0, state_w, LV_TEXT_FLAG_NONE);
@@ -1324,7 +1324,7 @@ void muse_home_tick(const muse_home_state_t *st)
         if (!strncmp(name, "MuseGadget-", 11)) name += 11;
     }
     set_label(s_name, name);
-    set_label(s_state, st->token ? "" : no_sdk_token ? "SDK token needed" : "Open Muse app");   /* keyed on the stored token, not the clock */
+    set_label(s_state, st->token ? "" : no_sdk_token ? "SDK token needed" : "Open companion app");   /* keyed on the stored token, not the clock */
 
     if (s_spk) {
         static int shown = -1;

@@ -259,7 +259,7 @@ int muse_call_volume(void)
 /* The phone needs the user before calls can start (the
  * Muse app's voice intro, the microphone permission): it says so for 5 s. */
 #define BANNER_SETUP_MS 5000
-#define BANNER_SETUP "Open the Muse app to finish setting up calls"
+#define BANNER_SETUP "Open the companion app to finish setting up calls"
 static const char *volatile s_banner;
 static volatile int64_t s_banner_until_us;
 

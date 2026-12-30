@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Live-path bench: plays a raw clip through Muse Gadgets Test's own camera path
+# Live-path bench: plays a raw clip through Gadget Test's own camera path
 # (crop/scale, encoder, buffering, the link) to a gadget, then reports
 # capture-to-shown latency and scores what the gadget showed.
 #
@@ -47,7 +47,7 @@ adb shell am start -n $pkg/.MainActivity ${TARGET:+--es target "$TARGET"} --ez a
     --ez benchdump true --ez latlog true --ei benchloops "$loops" --ei size "$sz" "$@" >/dev/null
 sleep $((10 * loops + 10))
 rm -rf "$out"; mkdir -p "$out"
-adb logcat -d -s MuseCam:* > "$out/log.txt"
+adb logcat -d -s GadgetCam:* > "$out/log.txt"
 adb shell am force-stop $pkg
 adb pull /sdcard/Android/data/$pkg/files/bench "$out/" >/dev/null
 # latency: one "lf N lat enc queue air" line per frame the gadget reported drawn

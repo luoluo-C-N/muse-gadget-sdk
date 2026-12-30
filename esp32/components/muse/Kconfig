@@ -29,7 +29,7 @@ menu "Muse"
         depends on HOMEHUB_DAEMON_REQUESTS
         default n
         help
-            Adds an optional My Muse avatar source. Built-in remains the
+            Adds an optional My Avatar avatar source. Built-in remains the
             default and can be selected without restarting. Requires PSRAM
             for bounded image decoding. Initially validated on the 1.75C.
 
@@ -63,7 +63,7 @@ menu "Muse"
         depends on MUSE_AVATAR_SYNC && (IDF_TARGET_ESP32S3 || IDF_TARGET_ESP32S31 || IDF_TARGET_ESP32P4)
         default n
         help
-            Adds bounded local H.264 clip packs to My Muse, rendered in the
+            Adds bounded local H.264 clip packs to My Avatar, rendered in the
             existing home canvas. Uses the same TinyH264 software decoder and
             scalar RGB565 conversion on the ESP32-S3, ESP32-S31 and ESP32-P4;
             the P4's hardware H.264 encoder is not used. Requires conversion of phone
@@ -746,7 +746,7 @@ menu "Muse"
         default MUSE_UI_LANG_EN
         help
             The state label ("READY") and the captions the firmware shows
-            itself ("CAN'T REACH MUSE"). Muse's replies are in whatever
+            itself ("CAN'T REACH SERVICE"). The service's replies are in whatever
             language you speak to it, and the serial console stays in
             English for the tools that read it. The button menu and the
             pairing card are translated; the touch boards' settings pages
@@ -1193,7 +1193,7 @@ endif
         depends on MUSE_ENABLED && SPIRAM && (IDF_TARGET_ESP32S3 || IDF_TARGET_ESP32S31) && !MUSE_UI_FREEINK
         default n
         help
-            A phone (Muse Gadgets Test, android/musegadgetstest) streams its camera, or
+            A phone (Gadget Test, android/musegadgetstest) streams its camera, or
             a clip, as H.264 constrained baseline (or VP8, MUSE_VIDEO_VP8);
             the board decodes it (components/tinyh264) and shows it full
             screen, scaled to fit.

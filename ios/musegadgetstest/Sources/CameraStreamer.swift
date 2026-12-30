@@ -235,7 +235,7 @@ final class CameraStreamer: NSObject, AVCaptureVideoDataOutputSampleBufferDelega
         let vp8 = swEncoder == "vp8"
         if swEncoder == "x264" || vp8 {
             if vp8 ? !Vpx.available : !X264.available {
-                throw NSError(domain: "MuseCam", code: 1, userInfo: [NSLocalizedDescriptionKey:
+                throw NSError(domain: "GadgetCam", code: 1, userInfo: [NSLocalizedDescriptionKey:
                     vp8 ? "libmgvpx is not in this build (native/build_vpx.sh)" : "libmgx264 is not in this build (native/build_x264.sh)"])
             }
             let two = bands == 2 && outH % 32 == 0
@@ -251,7 +251,7 @@ final class CameraStreamer: NSObject, AVCaptureVideoDataOutputSampleBufferDelega
             sw = open(h0, k0)
             sw1 = two ? open(outH - h0, kbps - k0) : nil
             if sw == nil || (two && sw1 == nil) {
-                throw NSError(domain: "MuseCam", code: 2, userInfo: [NSLocalizedDescriptionKey: "\(swEncoder!) open failed"])
+                throw NSError(domain: "GadgetCam", code: 2, userInfo: [NSLocalizedDescriptionKey: "\(swEncoder!) open failed"])
             }
             band0 = [UInt8](repeating: 0, count: outW * h0 * 3 / 2)
             band1 = two ? [UInt8](repeating: 0, count: outW * (outH - h0) * 3 / 2) : []
@@ -283,7 +283,7 @@ final class CameraStreamer: NSObject, AVCaptureVideoDataOutputSampleBufferDelega
             }
             self.emit(au, key: key, capNs: ts?.0 ?? 0, convNs: ts?.1 ?? nowNs())
         }) else {
-            throw NSError(domain: "MuseCam", code: 3, userInfo: [NSLocalizedDescriptionKey: "no H.264 encoder"])
+            throw NSError(domain: "GadgetCam", code: 3, userInfo: [NSLocalizedDescriptionKey: "no H.264 encoder"])
         }
         vt = v
         swKey = true
@@ -426,7 +426,7 @@ final class CameraStreamer: NSObject, AVCaptureVideoDataOutputSampleBufferDelega
     private func openCamera() throws {
         let pos: AVCaptureDevice.Position = front ? .front : .back
         guard let dev = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: pos) else {
-            throw NSError(domain: "MuseCam", code: 4, userInfo: [NSLocalizedDescriptionKey: "no camera"])
+            throw NSError(domain: "GadgetCam", code: 4, userInfo: [NSLocalizedDescriptionKey: "no camera"])
         }
         session.beginConfiguration()
         /* At least twice the stream's size on the short side, for the scaler. */

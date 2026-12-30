@@ -936,7 +936,7 @@ static void render_contact(const char *dir)
 		{ "off (closing)", AITOY_UI_OFF, 0, "mid" },
 		{ "hold to power off", AITOY_UI_IDLE, 0, "hold" },
 		{ "hold to reset pairing", AITOY_UI_IDLE, 0, "reset" },
-		{ "caption: Open Muse app", AITOY_UI_IDLE, 0, "open" },
+		{ "caption: Open companion app", AITOY_UI_IDLE, 0, "open" },
 		{ "muted, charging", AITOY_UI_IDLE, 0, "muted" },
 		{ "firmware update", AITOY_UI_IDLE, 0, "update" },
 		{ "update: installing", AITOY_UI_IDLE, 0, "install" },
@@ -982,7 +982,7 @@ static void render_contact(const char *dir)
 			ait_scene_caption("Try again", 0, now_ms);
 		}
 		if (!strcmp(x, "open")) {
-			ait_scene_caption("Open Muse app", 0, now_ms);
+			ait_scene_caption("Open companion app", 0, now_ms);
 		}
 		if (!strcmp(x, "update")) {
 			ait_scene_caption("Updating 42%", 0, now_ms);
@@ -1015,7 +1015,7 @@ static void render_contact(const char *dir)
 		}
 		if (!strcmp(x, "both")) {
 			ait_scene_set_mic(true, now_ms);
-			ait_scene_caption("Open Muse app", 0, now_ms);
+			ait_scene_caption("Open companion app", 0, now_ms);
 		}
 		if (!strcmp(x, "offmic")) {
 			ait_scene_set_mic(true, now_ms);

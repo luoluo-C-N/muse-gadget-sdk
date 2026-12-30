@@ -1185,8 +1185,8 @@ static const struct cli_command s_words[] = {
 	{"vm.credit?", "what the phone granted the device session (max message, window, credit)", cli_word},
 	{"vm.req", "bench builds: vm.req <verb> <path> [json body]: a daemon request (streamed), its answer logged", cli_word},
 	{"vm.req?", "the streamed requests: counts, the gadget route, the max reply body", cli_word},
-	{"cmd?", "the Muse command table", cli_word},
-	{"cmd", "cmd <name> [json]: run a Muse command here", cli_word},
+	{"cmd?", "the command table", cli_word},
+	{"cmd", "cmd <name> [json]: run a command here", cli_word},
 };
 
 static void mg_cmd_console_init(void)

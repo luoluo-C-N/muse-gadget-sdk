@@ -1873,7 +1873,7 @@ static void build_wifi_page(lv_obj_t *tile)
     s_wifi_status = note(list, "");
 #if CONFIG_MUSE_WIFI_PORTAL
     button(list, "Set up with phone", COLOR_ACCENT, on_phone_portal, NULL);
-    note(list, "Pauses Muse for up to 3 minutes.");
+    note(list, "Pauses the service for up to 3 minutes.");
 #endif
 
     s_wifi_saved = column(list);
@@ -1888,7 +1888,7 @@ static void build_wifi_page(lv_obj_t *tile)
         snprintf(buf, sizeof(buf), "%02X:%02X:%02X:%02X:%02X:%02X", m[0], m[1], m[2], m[3], m[4], m[5]);
         lv_label_set_text(mac, buf);
     }
-    note(list, "Muse remembers up to 8 networks and joins the strongest one in range. Tap a saved one to join it now; Edit changes its password or forgets it.");
+    note(list, "The gadget remembers up to 8 networks and joins the strongest one in range. Tap a saved one to join it now; Edit changes its password or forgets it.");
 }
 
 static void tick_wifi(void)
@@ -1975,7 +1975,7 @@ static void on_muse_host(lv_event_t *e)
     (void)e;
     char host[MUSE_HOST_MAX + 1];
     muse_settings_server_host(host);
-    open_text("Muse server", host, false, MUSE_HOST_MAX, "Empty for the default", on_muse_host_done, s_muse);
+    open_text("Service server", host, false, MUSE_HOST_MAX, "Empty for the default", on_muse_host_done, s_muse);
 }
 
 static void on_muse_vm(lv_event_t *e)
@@ -2015,7 +2015,7 @@ static void on_link_reset(lv_event_t *e)
 static void build_muse_page(lv_obj_t *tile)
 {
     lv_obj_t *list;
-    s_muse = page(tile, "Muse", true, &list);
+    s_muse = page(tile, "Service", true, &list);
     s_link_reset_armed_us = 0;
     s_link_status = note(list, "");
     s_muse_status = note(list, "");
@@ -2024,7 +2024,7 @@ static void build_muse_page(lv_obj_t *tile)
     row(list, NULL, "Device token", &s_muse_token, on_muse_token, NULL);
     row(list, NULL, "SDK token", &s_muse_sdk_token, on_muse_sdk_token, NULL);
     button(list, "Test connection", COLOR_ACCENT, on_muse_test, NULL);
-    note(list, "Pair with the Muse app to use your account; a device token here overrides it, and a long one is easier to send over Bluetooth. The VM ID picks one of your VMs. The SDK token is from gadgets.muse.ai; one set here replaces the firmware's. It shows as its length and the start of its SHA-256, never any of it. Reset pairing is on the Bluetooth page.");
+    note(list, "Pair with the companion app to use your account; a device token here overrides it, and a long one is easier to send over Bluetooth. The VM ID picks one of your VMs. The SDK token is from gadgets.muse.ai; one set here replaces the firmware's. It shows as its length and the start of its SHA-256, never any of it. Reset pairing is on the Bluetooth page.");
 }
 
 static void tick_muse(void)
@@ -2033,7 +2033,7 @@ static void tick_muse(void)
     const char *paired = !muse_link_vm_linked()    ? "not paired"
                          : muse_link_sdk_token_changed() ? "paired with another SDK token, pair again to use this one"
                                                          : "paired";
-    snprintf(link, sizeof(link), T("Muse app: %s\n%s"), T(paired), T(muse_link_state_name(muse_link_state())));
+    snprintf(link, sizeof(link), T("Companion app: %s\n%s"), T(paired), T(muse_link_state_name(muse_link_state())));
     set_text(s_link_status, link);
     muse_chat_status_t h;
     muse_chat_status(&h);
@@ -2108,7 +2108,7 @@ static void build_ble_page(lv_obj_t *tile)
     /* Reset the Muse app pairing on the device, two taps within 3 s. */
     button(list, "Reset pairing", COLOR_DANGER, on_link_reset, &s_link_reset_lbl);
     button(list, "Forget paired phones", COLOR_DANGER, on_ble_forget, NULL);
-    note(list, "When on, Muse is visible to phones nearby. Set up Wi-Fi and your Muse account in the Muse app, or open tools/muse/ble_setup.html in Chrome, connect, and enter the code Muse shows to pair. Once set up, it takes Wi-Fi and account changes for 10 min after you turn it on.");
+    note(list, "When on, the gadget is visible to phones nearby. Set up Wi-Fi and your account in the companion app, or open tools/muse/ble_setup.html in Chrome, connect, and enter the code the gadget shows to pair. Once set up, it takes Wi-Fi and account changes for 10 min after you turn it on.");
 }
 
 static void tick_ble(void)
@@ -2320,11 +2320,11 @@ static void build_sound_page(lv_obj_t *tile)
 
 #if CONFIG_MUSE_WAKEWORD_ENABLE
     s_wake_sw = switch_row(list, "Wake word", muse_wakeword_enabled(), on_wake_sw);
-    note(list, "Listens for \"Hey Muse\" so you can start a voice note without holding the talk button.");
+    note(list, "Listens for the wake word so you can start a voice note without holding the talk button.");
 #endif
 #if CONFIG_MUSE_PHOTO_NOTES
     switch_row(list, "Photo with voice notes", muse_settings_photo_notes(), on_photo_sw);
-    note(list, "Holding the talk button also takes a photo, which goes to Muse with your voice note.");
+    note(list, "Holding the talk button also takes a photo, which goes to the service with your voice note.");
 #endif
     if (s_vol_val) set_val(s_vol_val, "%d%%", muse_settings_volume());
     set_val(s_gain_val, "%d dB", muse_settings_mic_gain() / 3 * 3);
@@ -2653,7 +2653,7 @@ static void tick_sleep(void)
 /* ---------- Watch face (the face picker's own page, never under Display) ---------- */
 
 /* The face picker first: Pixel Muse, or the avatar face
- * named after the Muse ("My Muse" until its name is known). Then, only while
+ * named after the Muse ("My Avatar" until its name is known). Then, only while
  * the avatar face is picked, its Size (the Watch face setting):
  * Large or Small, a tap switching between them. On boards with the avatar
  * face (muse_link_face_available). */
@@ -2678,7 +2678,7 @@ static void build_face_page(lv_obj_t *tile)
 {
     lv_obj_t *list;
     s_facep = page(tile, "Watch face", true, &list);
-    s_face_rows[0] = row(list, NULL, "Pixel Muse", &s_face_checks[0], on_face_choice, (void *)(intptr_t)0);
+    s_face_rows[0] = row(list, NULL, "Pixel Avatar", &s_face_checks[0], on_face_choice, (void *)(intptr_t)0);
     char name[48];
     muse_link_face_label(name, sizeof(name));
     s_face_rows[1] = row(list, NULL, name, &s_face_checks[1], on_face_choice, (void *)(intptr_t)1);
@@ -2737,7 +2737,7 @@ static void on_haptics_sw(lv_event_t *e)
 
 static lv_obj_t *s_chat_main, *s_chat_side, *s_chat_side_row, *s_chat_note;
 
-#define CHAT_NOTE "Where your voice notes go. A side chat keeps them out of your main chat in the Muse app; " \
+#define CHAT_NOTE "Where your voice notes go. A side chat keeps them out of your main chat in the companion app; " \
                   "New side chat starts another."
 #define CHAT_TAG 4   /* the id's first characters, to tell one side chat from the next */
 
@@ -2821,11 +2821,11 @@ static void build_talk_page(lv_obj_t *tile)
         lv_obj_set_style_text_color(s_talk_checks[i], lv_color_hex(COLOR_ACCENT), 0);
     }
     char text[128];
-    snprintf(text, sizeof(text), "Hold Muse on the screen, or the %s button, to talk.", muse_board->talk_button);
+    snprintf(text, sizeof(text), "Hold the gadget on the screen, or the %s button, to talk.", muse_board->talk_button);
     note(list, text);
     if (muse_board->buzz) {
         s_haptics_sw = switch_row(list, "Vibrate to talk", muse_settings_haptics(), on_haptics_sw);
-        note(list, "A short buzz when Muse starts listening.");
+        note(list, "A short buzz when the service starts listening.");
     }
     tick_talk();
 }
@@ -2986,7 +2986,7 @@ static void build_pass_lock_page(lv_obj_t *tile)
 static lv_obj_t *s_about_fw, *s_about_id, *s_about_model, *s_about_note;
 static const char *about_hint(void)
 {
-    return muse_settings_developer() ? "Muse Gadgets. Developer mode is on." : "Muse Gadgets. Tap FW five times for developer mode.";
+    return muse_settings_developer() ? "Gadget. Developer mode is on." : "Gadget. Tap FW five times for developer mode.";
 }
 
 static void on_about_fw(lv_event_t *e);
@@ -3255,7 +3255,7 @@ static void build_dev_page(lv_obj_t *tile)
     if (vib || img) {
         lv_obj_t *v;
         s_dev_tests = row(list, NULL, "Tests", &v, on_nav, (void *)&TESTS);
-        set_text(v, vib && img ? "2 tests" : vib ? "Vibration" : "Muse image");
+        set_text(v, vib && img ? "2 tests" : vib ? "Vibration" : "Image test");
     }
     if (muse_board->audio_init) {
         button(list, "Test tone", COLOR_ACCENT, on_dev_tone, NULL);
@@ -3599,7 +3599,7 @@ static void on_wx_ask_skycam(lv_event_t *e)
     (void)e;
     send_wg1200_prompt(
         "Fetch a fresh snapshot from my approved LAN sky camera over the Home Link tunnel "
-        "(use device.discover if needed; if approval is waiting in the Muse app, tell me), "
+        "(use device.discover if needed; if approval is waiting in the companion app, tell me), "
         "cross-check the sky with these readings, and draw a 480x480 baseline JPEG via display.draw_file.");
 }
 
@@ -3676,7 +3676,7 @@ static void build_weather_page(lv_obj_t *tile)
 {
     lv_obj_t *list;
     s_weather = page(tile, "Weather", true, &list);
-    note(list, "Ask Muse (Swipe down on Muse face for Weather Card)");
+    note(list, "Ask the service (Swipe down on avatar face for Weather Card)");
     button(list, "Hyperlocal Brief", COLOR_ACCENT, on_wx_ask_brief, NULL);
     button(list, "Draw Weather Card", COLOR_ACCENT, on_wx_ask_drawcard, NULL);
     button(list, "Sky Camera Check", COLOR_ACCENT, on_wx_ask_skycam, NULL);
@@ -3939,7 +3939,7 @@ static const page_t APPEARANCE={&s_appearance,build_appearance,NULL};
 static const page_t AVATAR;
 enum { AVATAR_CHOICE_BUILTIN, AVATAR_CHOICE_PERSONAL, AVATAR_CHOICE_LOCAL };
 static const char *const AVATAR_SOURCE_NAMES[] = {
-    "Built-in", "My Muse",
+    "Built-in", "My Avatar",
 #if CONFIG_MUSE_PIXEL_AVATAR
     "Local Pixel Pack",
 #endif
@@ -4053,7 +4053,7 @@ static void build_tests_page(lv_obj_t *tile)
     s_tests_vib = s_tests_img = s_tests_img_lbl = s_tests_img_note = NULL;
     bool any = false;
     if (muse_link_image_test()) {
-        s_tests_img = button(list, "Ask Muse for an image", COLOR_ACCENT, on_tests_img, &s_tests_img_lbl);
+        s_tests_img = button(list, "Ask the service for an image", COLOR_ACCENT, on_tests_img, &s_tests_img_lbl);
         s_tests_img_note = note(list, "");
         tick_tests();
         any = true;
@@ -4207,7 +4207,7 @@ static void build_home(lv_obj_t *tile)
         icon_row(list, MUSE_ICON_WIFI, "Wi-Fi", &s_home_wifi, on_nav, (void *)&WIFI);
     }
 #endif
-    icon_row(list, MUSE_ICON_HOME, "Muse", &s_home_muse, on_nav, (void *)&MUSE);
+    icon_row(list, MUSE_ICON_HOME, "Service", &s_home_muse, on_nav, (void *)&MUSE);
 #if CONFIG_MUSE_APP_VIEW
     switch_row(list, "Run apps", muse_settings_apps_on(), on_apps_sw);
     if (muse_settings_apps_on()) {

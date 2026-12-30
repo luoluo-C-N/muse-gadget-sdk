@@ -324,7 +324,7 @@ _Static_assert(PRE_CHUNKS * MUSE_AUDIO_CHUNK * 1000 / MUSE_AUDIO_RATE >= HOLD_MS
 /* Tried until Muse has it (muse_resend.h); the oldest makes room for a new one. */
 #define HELD_MAX CONFIG_MUSE_RESEND_NOTES_MAX
 #define HELD_BYTES ((size_t)CONFIG_MUSE_RESEND_NOTES_KB * 1024)
-#define MAY_HAVE_IT "MAY HAVE SENT - SEE MUSE APP"
+#define MAY_HAVE_IT "MAY HAVE SENT - SEE COMPANION APP"
 #else
 #define HELD_MAX 4
 #endif
@@ -1460,7 +1460,7 @@ static bool chat_reply(bool *delivered, const char *opening, bool note)
             case MUSE_CHAT_EV_SENT:
                 *delivered = true;
                 if (!speaking && !replied) {
-                    muse_state_set_caption("Note sent, waiting for Muse");
+                    muse_state_set_caption("Note sent, waiting for the service");
                 }
                 break;
             case MUSE_CHAT_EV_REPLY:
@@ -1675,9 +1675,9 @@ static const char *not_ready_reason(void)
     muse_chat_status_t st;
     muse_chat_status(&st);
     switch (st.state) {
-    case MUSE_CHAT_NOT_SET: return "Set up Muse first";
+    case MUSE_CHAT_NOT_SET: return "Set up service first";
     case MUSE_CHAT_OFFLINE: return "No Wi-Fi";
-    default: return "Can't reach Muse";
+    default: return "Can't reach service";
     }
 }
 
@@ -1956,7 +1956,7 @@ static void drop_unsendable(muse_chat_fail_t why, bool quiet)
 {
     bool refused = why == MUSE_CHAT_FAIL_REFUSED;
     ESP_LOGW(TAG, "not sending a note again: %s", refused ? "Muse refused it" : "it went up whole, unacknowledged");
-    const char *caption = refused ? "MUSE DIDN'T TAKE IT" : MAY_HAVE_IT;
+    const char *caption = refused ? "SERVICE DIDN'T TAKE IT" : MAY_HAVE_IT;
     if (quiet) {
         (void)muse_state_set_caption_owned("%s", caption);   /* a note's outcome: research never covers it */
     } else {
@@ -2312,7 +2312,7 @@ static bool can_record(void)
     muse_chat_status_t st;
     muse_chat_status(&st);
     if (st.state == MUSE_CHAT_NOT_SET) {
-        go_idle("Set up Muse first");
+        go_idle("Set up service first");
         return false;
     }
 #if !CONFIG_MUSE_RESEND_NOTES   /* with it, the oldest saved note makes room */
@@ -2503,7 +2503,7 @@ static void run_call(bool ptt, size_t waking_chunks)
     muse_wakeword_set_ptt_turn(true);   /* a call pauses the runner like a recorded turn */
     muse_state_set_level(0);
     muse_state_set_progress(0);
-    muse_state_set_caption("Connecting to Muse...");
+    muse_state_set_caption("Connecting to service...");
 #if CONFIG_MUSE_VOICE_SOFTWARE_AEC
     /* Hands-free only (#382): the mic stays open while Muse talks; NULL (no
      * AEC, or it couldn't start): half-duplex, as without it. */
@@ -2998,7 +2998,7 @@ static void mg_turn(mg_route_t route, bool from_client, bool barge_in, bool wake
         muse_state_set_caption(ble ? "" : "Recording for later");
     }
     if (!mg_voice_begin(route, from_client)) {
-        go_idle(ble ? "Open Muse app" : "Couldn't record");
+        go_idle(ble ? "Open companion app" : "Couldn't record");
         return;
     }
     size_t n = 0;
@@ -3713,7 +3713,7 @@ static void voice_task(void *arg)
                 claim_audio(true);
                 atomic_store(&s_wifi_turn, true);
                 AT("a late reply");
-                pending_down = chat_reply(&delivered, "Muse has an answer", false);   /* a late reply: no note */
+                pending_down = chat_reply(&delivered, "Service has an answer", false);   /* a late reply: no note */
 #if CONFIG_MUSE_REALTIME_VOICE
                 if (pending_down && call_kept()) {   /* a call asked for goes first: a press with it starts nothing */
                     muse_input_clear_call_pending(s_press_mark);
@@ -3819,8 +3819,8 @@ static void voice_task(void *arg)
             /* Set up (a device token, the "Not set up" check) and a
              * client's link is up but the app isn't ready (or push-to-talk is
              * off): it's coming, say so. No link, or not set up (setup
-             * happens in the app): "Open Muse app". */
-            go_idle(muse_link_token_stored() && mg_voice_client_linked() ? CAPTION_CONNECTING : "Open Muse app");
+             * happens in the app): "Open companion app". */
+            go_idle(muse_link_token_stored() && mg_voice_client_linked() ? CAPTION_CONNECTING : "Open companion app");
             continue;
         }
 #endif

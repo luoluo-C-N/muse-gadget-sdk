@@ -1193,7 +1193,7 @@ the frame format, decoding and drawing are the Wi-Fi path's;
   evenly; a late frame goes at once and moves the schedule later. Live
   sources leave it out and get each frame as soon as it's decoded. The
   stats line gives the largest gap between pictures and how many took over
-  1.5 frame periods: clips from Muse Gadgets Test show none at 200 ms
+  1.5 frame periods: clips from Gadget Test show none at 200 ms
   (max gap 62 ms); unpaced, BLE's unevenness shows 5-25 per 10 s, up to
   177 ms.
 - **UI:** the menu's Phone camera item opens the view and sends
@@ -1208,7 +1208,7 @@ the frame format, decoding and drawing are the Wi-Fi path's;
   coexistence would take BLE airtime. The panel stays at 40 MHz: 80 MHz
   through the GPIO matrix hung its SPI bus now and then.
 
-Measured on a StopWatch with an S22 (Muse Gadgets Test, `android/musegadgetstest`),
+Measured on a StopWatch with an S22 (Gadget Test, `android/musegadgetstest`),
 real scene: 30 fps at 450-620 kb/s (adaptive), no frames dropped, decode
 24-27 ms, 26 ms to draw a frame, 31 ms from a frame's last byte in to it
 being on the panel; the phone's camera to an encoded frame takes ~82 ms.

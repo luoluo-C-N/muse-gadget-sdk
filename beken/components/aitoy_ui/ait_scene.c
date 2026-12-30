@@ -1135,7 +1135,7 @@ static void confirm_panels(desc_t *d0, desc_t *d1)
 
 	d0->prompt = d1->prompt = S.prompt;
 	d0->kind = P_TEXT;
-	text_block(d0, "Pair with Muse?", F_S12, TEXT_CY, C_TEXT);
+	text_block(d0, "Pair with companion app?", F_S12, TEXT_CY, C_TEXT);
 	d1->kind = P_DISC;
 	d1->disc = done ? DISC_DONE : DISC_LINK;
 	d1->disc_cy = 54;
@@ -1255,7 +1255,7 @@ int ait_scene_step(uint32_t now, uint32_t *next)
 			}
 			if (p == 1 && S.state == AITOY_UI_NOT_SET_UP) {
 				/* the prompt small, the name prominent */
-				item_t it[2] = { { "Add in Muse app", F_M11, C_DIM, 0 }, { S.name, F_M14, C_TEXT, 9 } };
+				item_t it[2] = { { "Add in companion app", F_M11, C_DIM, 0 }, { S.name, F_M14, C_TEXT, 9 } };
 				stack(&d[p], it, 2, TEXT_CY);
 				continue;
 			}

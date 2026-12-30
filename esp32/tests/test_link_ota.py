@@ -160,7 +160,7 @@ class LinkOtaTest(unittest.TestCase):
                 out = self.harness(enabled, gadget="refuse")
                 self.assertIn("OTA harness passed", out)
                 line = next(l for l in out.splitlines() if "refused" in l)
-                self.assertIn("link.ota: OTA refused: this Muse Gadget updates over Bluetooth", line)
+                self.assertIn("link.ota: OTA refused: this gadget updates over Bluetooth", line)
                 self.assertIn("offered version unknown (nothing downloaded)", line)
                 self.assertIn("from ota.example.com:8443/fw/esp32c5/homelink-1.3.0.bin (query dropped)", line)
                 for secret in ("secret-token-value", "X-Amz", "user:pw", "frag"):
@@ -549,7 +549,7 @@ int main(void) {
             out = self.compile_and_run([source, ROOT / "main/ota.c"], tmp)
         lines = [l for l in out.splitlines() if "refused" in l]
         self.assertEqual(len(lines), 3, out)
-        self.assertIn("Link setup's ota_url refused: this Muse Gadget updates over Bluetooth", lines[0])
+        self.assertIn("Link setup's ota_url refused: this gadget updates over Bluetooth", lines[0])
         self.assertIn("from example.com/fw.bin (query dropped)", lines[0])
         self.assertIn("Link's device.ota refused", lines[2])
         self.assertNotIn("hidden", out)

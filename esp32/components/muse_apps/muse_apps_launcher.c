@@ -325,7 +325,7 @@ static void build_rows(void)
     lv_obj_clean(s_list);
     memset(s_rows, 0, sizeof(s_rows));
     if (!s_count) {
-        lv_obj_t *empty = label(s_list, L.font, COLOR_DIM, "No apps yet.\nAsk Muse to make you one.");
+        lv_obj_t *empty = label(s_list, L.font, COLOR_DIM, "No apps yet.\nAsk the service to make you one.");
         lv_obj_set_width(empty, lv_pct(100));
         lv_label_set_long_mode(empty, LV_LABEL_LONG_MODE_WRAP);
         lv_obj_set_style_text_align(empty, LV_TEXT_ALIGN_CENTER, 0);

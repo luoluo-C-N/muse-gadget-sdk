@@ -828,7 +828,7 @@ class Gadget:
         feats = await g.command_list(typed)
         recovery = typed.get(P["mg_command_request_status"])
         if recovery is not None:
-            print(f"NOTE  the gadget declares a recovery mode (mode, reason, flags {recovery}): Muse isn't served")
+            print(f"NOTE  the gadget declares a recovery mode (mode, reason, flags {recovery}): the service isn't served")
         deadline = time.monotonic() + 1.0
         while time.monotonic() < deadline:
             try:
@@ -2457,7 +2457,7 @@ async def setup_flow(link: SetupLink, access: str, refresh: str, prompt=print, s
         raise RuntimeError(f"no device_info: {redact.record_text(info)}")
     wifi = info.get("wifi", "required")
     if wifi == "required":
-        raise RuntimeError("this device needs Wi-Fi in provision_v2 (no gadget setup); use the Muse app")
+        raise RuntimeError("this device needs Wi-Fi in provision_v2 (no gadget setup); use the companion app")
     if info.get("pairing_protocol") != PAIRING_VERSION or info.get("pairing_auth") != PAIRING_AUTH:
         raise RuntimeError(f"needs community pairing v5, the device offers {info.get('pairing_protocol')} "
                            f"{info.get('pairing_auth')}")

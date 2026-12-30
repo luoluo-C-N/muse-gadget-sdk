@@ -65,7 +65,7 @@ bool muse_input_call(void)
 
 /* The screen's state, as far as the glue sets it. */
 static char caption[96];
-static bool prompt_shown;   /* "HEY MUSE HEARD - SPEAK NOW": the wake's note prompt */
+static bool prompt_shown;   /* "WAKE WORD HEARD - SPEAK NOW": the wake's note prompt */
 static muse_mode_t mode = MUSE_MODE_IDLE;
 void muse_state_set_asleep(bool asleep) { (void)asleep; }
 void muse_state_nudge(void) {}
@@ -74,7 +74,7 @@ muse_mode_t muse_state_mode(float *secs) { (void)secs; return mode; }
 static void set_caption(const char *fmt, va_list ap)
 {
     vsnprintf(caption, sizeof(caption), fmt, ap);
-    prompt_shown |= !strcmp(caption, "HEY MUSE HEARD - SPEAK NOW");
+    prompt_shown |= !strcmp(caption, "WAKE WORD HEARD - SPEAK NOW");
 }
 void muse_state_set_caption(const char *fmt, ...)
 {

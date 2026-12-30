@@ -14,13 +14,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Muse Gadgets Test
+# Gadget Test
 
 <img src="../../.github/images/musegadgetstest/android.jpg" width="300" align="right"
  alt="The app on a Galaxy S22 streaming color bars over Wi-Fi to an ESP-Mosaico as H.264 in two bands, 480x480 at 30 fps: the stats over the preview, what's playing with its Stop button, and the Video tab's list of sources">
 
 An Android sample app that streams the phone's camera, color bars, or a
-sample clip, to a Muse gadget's display over Wi-Fi
+sample clip, to a gadget's display over Wi-Fi
 ([`../../protocols/VIDEO.md`](../../protocols/VIDEO.md)): Camera2 frames,
 center-cropped, turned upright and scaled to the size the gadget suggests
 (232×232 on the round 466 px panels, shown two times upscaled) with a
@@ -240,7 +240,7 @@ latency. It skips camera frames while more than ~1 frame waits on the
 phone, so the encoder's references never break. Latency, capture to shown,
 comes from the gadget's echo of the last frame it drew (`LatencyMeter.java`;
 logcat `latency capture->shown ...` each second). The screen shows the link
-and both sides' rates; logcat tag `MuseCam` has the same each second.
+and both sides' rates; logcat tag `GadgetCam` has the same each second.
 
 ### Over musegadgets BLE
 
@@ -282,11 +282,11 @@ an adaptive-bitrate floor of half of it.
 
 ### Live call
 
-Live call (a video call with your Muse, started from a gadget) is in the
-Muse app only, on the app's own sign-in. This app doesn't implement it. A
+Live call (a video call with the service, started from a gadget) is in the
+companion app only, on the app's own sign-in. This app doesn't implement it. A
 gadget's side of it (`mg_command_live_call`, video and subtitles in
 [`../../protocols/mgcommands.h`](../../protocols/mgcommands.h)) is tested
-with the Muse app.
+with the companion app.
 
 ### UI streams: a web page or the screen, and touch back
 
@@ -338,7 +338,7 @@ video, to gadgets that list UI streaming
 - **Touch back:** the gadget's touches come back over BLE and go through the
   inverse warp into the page (as touch events) or, with **Touch service**
   on (an accessibility service, `UiTouchService`: UI tab > Touch service,
-  then turn on "Muse Gadgets Test touch" in Settings > Accessibility > Installed
+  then turn on "Gadget Test touch" in Settings > Accessibility > Installed
   apps; once), onto the mirrored screen.
 - **The gadget's menu:** its menu button (StopWatch: blue; ESP-Mosaico:
   BOOT) opens a menu in the picture: Back, Home and Recents (the touch

@@ -16,13 +16,6 @@ limitations under the License.
 
 # Muse Gadgets
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/images/muse-gadgets-dark.png">
-    <img src=".github/images/muse-gadgets-light.png" width="900" alt="Muse gadgets: a Waveshare round AMOLED, an M5Stack StickS3, Muse Home Link, a Raspberry Pi and a Seeed reTerminal e-ink display">
-  </picture>
-</p>
-
 Muse gadgets are open source devices you build yourself. Program an
 off-the-shelf ESP32 board or set up a Raspberry Pi with our device SDKs, then
 connect Muse to your displays, buttons, sensors, actuators, and whatever else
@@ -38,15 +31,13 @@ warranties, brownouts, or bankruptcies. Proceed at your own risk!
 | [**Linux Device SDK**](linux) | Turn that spare Raspberry Pi or Linux box into a Muse gadget. Hack in your own commands to let Muse handle sysadmin chores or your Home Assistant setup. |
 | [**Zephyr Device SDK**](zephyr) | A push-to-talk Bluetooth gadget for the Seeed XIAO nRF54L15 Sense: hold the button and talk to Muse, even offline. Built for that board; other Zephyr boards with a button and a microphone need a port. |
 | [**Beken Device SDK**](beken) | A Muse gadget on Beken's BK7258 AI Toy dev board: its two round screens are the avatar's eyes. Hold a key and talk to Muse over Bluetooth, have it take pictures, and give it its own Muse session over Wi-Fi. |
-| [**Muse Gadgets Test**](android/musegadgetstest) ([iPhone](ios/musegadgetstest)) | Stream your phone's camera, or a clip, to an ESP32 gadget's screen over Wi-Fi: H.264 or VP8 decoded on the board, 30 fps on the round 466 px boards. [`protocols/VIDEO.md`](protocols/VIDEO.md) explains how. |
+| [**Gadget Test**](android/musegadgetstest) ([iPhone](ios/musegadgetstest)) | Stream your phone's camera, or a clip, to an ESP32 gadget's screen over Wi-Fi: H.264 or VP8 decoded on the board, 30 fps on the round 466 px boards. [`protocols/VIDEO.md`](protocols/VIDEO.md) explains how. |
 
-Before you flash or pair a gadget, get an
-[SDK token](https://gadgets.muse.ai/settings/sdk-tokens) and review the
-[Gadget SDK Terms](https://gadgets.muse.ai/sdk-terms). Every gadget needs a
+Before you flash or pair a gadget you need an SDK token. Every gadget needs a
 token to pair.
 
 To install supported prebuilt ESP32 firmware without setting up ESP-IDF, use
-the [Muse Gadget Web Flasher](https://meta.github.io/muse-gadget-sdk/)
+the [Gadget Web Flasher](web-flasher/)
 in Chrome or Edge on a desktop computer.
 
 ESP32, Beken and Linux gadgets pair with the Muse app on iOS and Android, via
@@ -60,7 +51,7 @@ and the device session library that the ESP32, Zephyr and Beken SDKs build,
 Muse's `ble.*` commands that the ESP32 and Beken SDKs build, and the Link setup
 and RNG libraries for gadget SDKs without their own.
 Each SDK directory has a `README.md` to get started and an `AGENTS.md` for coding
-agents like [Muse Code](https://developer.meta.com/ai/lp/muse-code/).
+agents.
 [`protocols/DEVICE.md`](protocols/DEVICE.md) says how a gadget describes itself
 to Muse, and [`protocols/ERROR_REPORT.md`](protocols/ERROR_REPORT.md) what it
 tells Muse after a crash.
@@ -71,12 +62,6 @@ matrices, and [power_sweep.py](esp32/tools/power/power_sweep.py) drives the
 USB-free sweep. The isolated diagnostic does not pair or need an SDK token;
 fixture safety and explicit hardware authorization still come first, as the
 [PPK2 rules](esp32/docs/power/ppk2.md) describe.
-
-## Community
-
-Meet other hackers who are building and customizing Muse gadgets in our
-community [Discord](https://discord.gg/3bhjCkZdd6). Get inspired, support each
-other, and share what you make.
 
 ## License
 
@@ -163,11 +148,11 @@ to its lwIP's `icmp.c` (BSD, under its own copyright),
 
 The Apache License does not cover the [Jollybot avatar](esp32/avatar).
 
-Muse Gadgets Test's sample clips aren't in this repository: the app fetches a few
+Gadget Test's sample clips aren't in this repository: the app fetches a few
 seconds of the Blender Foundation's open movies (CC BY 3.0) when one is
 played, and shows their credits.
 
-Muse Gadgets Test can use x264 (GPL-2.0) on the phone; this repository carries none
+Gadget Test can use x264 (GPL-2.0) on the phone; this repository carries none
 of its code. An APK or iPhone app you build with it is under the GPL
 ([`android/musegadgetstest/README.md`](android/musegadgetstest/README.md),
 [`ios/musegadgetstest/README.md`](ios/musegadgetstest/README.md)).

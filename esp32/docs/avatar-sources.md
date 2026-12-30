@@ -33,9 +33,9 @@ With support compiled in, open **Settings → Avatar**.
 | Setting | Behavior |
 | --- | --- |
 | Source: Built-in | Use the build's existing renderer. This includes the custom C avatar selected by `tools/muse/avatar.py`. |
-| Source: My Muse | Use the latest valid image from the paired Muse, refreshing automatically while awake and online. |
-| Refresh now | Check the current identity; enabled for My Muse. Voice, sleep, and foreground display work defer the refresh. |
-| Clear saved avatar | Remove the private cache. With My Muse selected, fetch again when conditions allow. |
+| Source: My Avatar | Use the latest valid image from the paired Muse, refreshing automatically while awake and online. |
+| Refresh now | Check the current identity; enabled for My Avatar. Voice, sleep, and foreground display work defer the refresh. |
+| Clear saved avatar | Remove the private cache. With My Avatar selected, fetch again when conditions allow. |
 
 Switching changes the next rendered home frame. It does not restart the device
 or replace the active conversation. The source setting persists in NVS. The
@@ -276,7 +276,7 @@ renders decoded RGB565 frames through the existing home canvas and strip
 ownership protocol. The S3 clip player, format bounds, state selection, and
 resource ownership are shared rather than duplicated for the S31 and P4.
 
-**This is not full My Muse interaction parity.** The observed identity API
+**This is not full My Avatar interaction parity.** The observed identity API
 supplies idle and work-family MP4s. The phone's internal manifest names more
 behaviors, but those names do not supply rigs, geometry, or corresponding
 video assets through `/api/gadget/identity`, whose `video_variants` name each
@@ -292,7 +292,7 @@ clip's `light` and `dark` URLs.
 | Error/shutdown | Keep the personal image and existing state indicators. No unrelated character is substituted. |
 | Hidden home/sleep | Freeze the last personal frame. Brief Settings visits retain the decoder cursor; longer pauses release the decoder/pack while keeping one RGB frame. |
 
-My Muse does not substitute the built-in character for missing personal rigs.
+My Avatar does not substitute the built-in character for missing personal rigs.
 The local bounce and scale feedback do not provide a mouth/face rig or claim
 full phone interaction parity. The built-in source keeps its original renderer
 and reactions. Native volume gestures, captions, controls, and sleep/wake retain
@@ -325,7 +325,7 @@ erasing NVS preserves pairing and Wi-Fi. The pack installer needs a writable
 format it. Back up that data and obtain the owner's approval before repairing
 storage; the personal still remains the fallback in the meantime.
 
-With that development firmware on a paired board and My Muse selected, use
+With that development firmware on a paired board and My Avatar selected, use
 Python with pyserial and a local ffmpeg build that includes libx264:
 
 ```sh
@@ -557,7 +557,7 @@ Automatic keeps its dark fallback. A manual appearance choice remains available.
 Sampling happens only when the saved still revision changes. Video frames and
 local pet/speech transformations do not trigger resampling, avoiding color or
 brightness flicker while talking, petting, or playing a clip. Built-in uses its
-original dark background in Automatic. Switching back to My Muse restores its
+original dark background in Automatic. Switching back to My Avatar restores its
 last detected background while the saved image reloads. This color is retained
 in RAM for the current account/VM context, not written as another preference.
 Clearing the image or changing the account/VM invalidates that remembered color;

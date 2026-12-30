@@ -798,7 +798,7 @@ static void rejected(void)
     poll_expect_drop();
     char text[96];
     expect_event(MUSE_VOICE_CALL_EV_ENDED, text);
-    assert(!local_hangup && !strcmp(text, "MUSE DIDN'T TAKE THE CALL (403)"));
+    assert(!local_hangup && !strcmp(text, "SERVICE DIDN'T TAKE THE CALL (403)"));
     assert(!muse_voice_call_busy());
     print_ops("rejected");
 }
@@ -855,7 +855,7 @@ static void connection_lost(void)
     lose_connection();
     char text[96];
     expect_event(MUSE_VOICE_CALL_EV_ENDED, text);
-    assert(!strcmp(text, "LOST CONNECTION TO MUSE"));
+    assert(!strcmp(text, "LOST CONNECTION TO SERVICE"));
     /* Nothing goes on a dead connection; the call is kept for the next one. */
     assert(count("end_call") == 0 && !muse_voice_call_busy());
     poll(5, 1000000);
@@ -1030,7 +1030,7 @@ static void no_answer(void)
     assert(count("reset", end_call_id()) == 1);
     char text[96];
     expect_event(MUSE_VOICE_CALL_EV_ENDED, text);
-    assert(!strcmp(text, "MUSE DIDN'T ANSWER") && !muse_voice_call_busy() && s_open.empty());
+    assert(!strcmp(text, "SERVICE DIDN'T ANSWER") && !muse_voice_call_busy() && s_open.empty());
 }
 
 static void idle(void)
@@ -1084,7 +1084,7 @@ static void stop(void)
     serve_ending(id);
     char text[96];
     expect_event(MUSE_VOICE_CALL_EV_ENDED, text);
-    assert(!strcmp(text, "MUSE ENDED THE CALL"));
+    assert(!strcmp(text, "SERVICE ENDED THE CALL"));
     print_ops("stop");
 }
 
@@ -1098,7 +1098,7 @@ static void remote_end(void)
     poll();
     char text[96];
     expect_event(MUSE_VOICE_CALL_EV_ENDED, text);
-    assert(!strcmp(text, "MUSE ENDED THE CALL") && !muse_voice_call_busy());
+    assert(!strcmp(text, "SERVICE ENDED THE CALL") && !muse_voice_call_busy());
 }
 
 static void generations(void)
@@ -1145,7 +1145,7 @@ static void unreachable(void)
     poll();
     char text[96];
     expect_event(MUSE_VOICE_CALL_EV_ENDED, text);
-    assert(!strcmp(text, "CAN'T REACH MUSE") && s_ops.empty() && !muse_voice_call_busy());
+    assert(!strcmp(text, "CAN'T REACH SERVICE") && s_ops.empty() && !muse_voice_call_busy());
 }
 
 static void hang_up_before_start(void)
@@ -2044,7 +2044,7 @@ static void ptt_disconnect(void)
     lose_connection();
     char text[96];
     expect_event(MUSE_VOICE_CALL_EV_ENDED, text);
-    assert(!strcmp(text, "LOST CONNECTION TO MUSE"));
+    assert(!strcmp(text, "LOST CONNECTION TO SERVICE"));
     assert(!ptt_status().capture && held(320) == 0);
     muse_voice_call_set_talking(false);
     size_t sends = count("send");

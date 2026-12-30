@@ -33,7 +33,7 @@ import android.view.Surface;
  * UiTouchService, and the gadget's HID told where the square is (hid_map).
  */
 final class UiSession {
-    private static final String TAG = "MuseCam";
+    private static final String TAG = "GadgetCam";
     static final String WEB = "ui:web", MIRROR = "ui:mirror";
     static final int REQ_PROJECTION = 77;
     static final String[][] DEMOS = {

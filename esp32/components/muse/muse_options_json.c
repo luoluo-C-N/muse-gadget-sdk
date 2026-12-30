@@ -172,7 +172,7 @@ bool muse_options_receive_message(const cJSON *payload, const char *message_id, 
             q.selected = -1;
             for (int i = 0; selected && i < q.count; ++i) if (!strcmp(selected, q.labels[i])) q.selected = i;
             if (selected && q.selected < 0) {
-                muse_options_result(q.generation, MUSE_OPTIONS_STALE, false, "Answered in the Muse app.");
+                muse_options_result(q.generation, MUSE_OPTIONS_STALE, false, "Answered in the companion app.");
             } else {
                 muse_options_publish(&q);
             }

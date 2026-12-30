@@ -156,7 +156,7 @@ void ota_log_refusal(const char *via, const char *url, const char *offered_versi
         put(version, sizeof(version), &n, offered_version, strnlen(offered_version, sizeof(version) - 1));
     }
     (void)via;   // used only by the log line, which a build may compile out
-    ESP_LOGW(TAG, "%s refused: this Muse Gadget updates over Bluetooth (MCUmgr: the Muse app or a web updater), "
+    ESP_LOGW(TAG, "%s refused: this gadget updates over Bluetooth (MCUmgr: the companion app or a web updater), "
                   "not Wi-Fi OTA; offered version %s, from %s",
              via ? via : "OTA", version, target);
 }
@@ -168,7 +168,7 @@ static bool refuse_by_policy(const char *url, ota_status_cb cb, void *user) {
     if (cb) {
         ota_event_t ev = {
             .result = OTA_RESULT_UNSUPPORTED,
-            .detail = "unsupported: this Muse Gadget updates over Bluetooth (the Muse app or a web updater)",
+            .detail = "unsupported: this gadget updates over Bluetooth (the companion app or a web updater)",
             .new_version = NULL,
             .running_version = esp_app_get_description()->version,
         };

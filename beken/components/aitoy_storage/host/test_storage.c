@@ -405,7 +405,7 @@ static void m_stall(void *c)
 }
 
 static const ait_msc_io_t mio = { m_blocks, m_read, m_write, m_sync, m_eject, m_send, m_recv, m_stall, NULL,
-				  "Muse", "Gadget AIT1 SD", "0100" };
+				  "Gadget", "AIT1 SD", "0100" };
 
 /* Runs one command as a Bulk-Only Transport host does: the CBW, then the data stage, then the 13-byte CSW as
  * the very next bulk-in transfer. On data-in, each send is recorded in tx_lens[0..tx_n) and appended to txlog
@@ -499,7 +499,7 @@ static void test_msc(void)
 	uint8_t inq[6] = { 0x12, 0, 0, 0, 36, 0 };
 	/* first command after the medium appears: INQUIRY passes (no attention for it) */
 	CHECK(cmd(&m, inq, 6, 36, true, NULL, &res) == 0 && txn == 36 && res == 0, "inquiry");
-	CHECK(!memcmp(txlog + 8, "Muse    Gadget AIT1 SD  0100", 28) && txlog[1] == 0x80, "inquiry strings");
+	CHECK(!memcmp(txlog + 8, "Gadget  AIT1 SD         0100", 28) && txlog[1] == 0x80, "inquiry strings");
 	uint8_t tur[6] = { 0 };
 	CHECK(cmd(&m, tur, 6, 0, false, NULL, &res) == 1, "unit attention first");
 	uint8_t rs[6] = { 0x03, 0, 0, 0, 18, 0 };

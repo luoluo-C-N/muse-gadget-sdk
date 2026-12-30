@@ -63,7 +63,7 @@ typedef enum {
 	MGCH_EV_REPLY,      /* reply text came: text is the message so far (MGCH_TEXT_MAX at most); or a shown message
 			     * turned out another turn's: text is the reply left to show ("" none) */
 	MGCH_EV_DONE,       /* the turn settled: text is the last message's whole text ("" none) */
-	MGCH_EV_ERROR,      /* the turn failed: text says why, for a caption ("CAN'T REACH MUSE" ...) */
+	MGCH_EV_ERROR,      /* the turn failed: text says why, for a caption ("CAN'T REACH SERVICE" ...) */
 } mgch_ev_t;
 
 typedef struct {

@@ -31,7 +31,7 @@ import java.util.Locale;
  * report's own way back (a connection interval or so).
  */
 final class LatencyMeter {
-    private static final String TAG = "MuseCam";
+    private static final String TAG = "GadgetCam";
     private static final int N = 4096;   /* frame numbers kept, mod N */
     private final long[] capNs = new long[N], encNs = new long[N], sentNs = new long[N];
     private final int[] gen = new int[N];

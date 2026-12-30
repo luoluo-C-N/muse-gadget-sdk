@@ -312,8 +312,8 @@ GADGET_EXPORT(on_start) void on_start(void)
     }
     /* With no other way out, the talk button stays the app's: its hold closes it. */
     int32_t talk = second || sys_info(INFO_TOUCH) == 1;
-    hint = second ? "Talk button: talk to Muse. Second button: a joke, hold to close."
-           : talk ? "Hold the talk button to talk to Muse."
+    hint = second ? "Talk button: talk to the service. Second button: a joke, hold to close."
+           : talk ? "Hold the talk button to talk to the service."
                   : "Hold the talk button to close.";
     footer = ui_create(W_LABEL, screen);
     ui_set(footer, P_WIDTH, PCT(100));
@@ -388,7 +388,7 @@ GADGET_EXPORT(on_event) void on_event(int32_t type, int32_t a, int32_t b)
         break;
     case EV_DONE:
         if (a == send_op && b < 0) {
-            ui_set_text(footer, P_TEXT, "Muse didn't take the message");
+            ui_set_text(footer, P_TEXT, "The service didn't take the message");
             sys_log("chat: chat_send failed");
         }
         break;

@@ -70,7 +70,7 @@ void muse_chat_status(muse_chat_status_t *out)
 {
     if (!muse_chat_configured()) {
         out->state = MUSE_CHAT_NOT_SET;
-        strlcpy(out->detail, "Pair in the Muse app", sizeof(out->detail));
+        strlcpy(out->detail, "Pair in the companion app", sizeof(out->detail));
         out->vm_id[0] = '\0';
         return;
     }

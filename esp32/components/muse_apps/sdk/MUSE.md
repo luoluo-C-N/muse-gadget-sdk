@@ -74,7 +74,7 @@ gadget is right: `device.guide` says what it has.
 
    It prints the size of `app.wasm`, about 1.3 KB, and its SHA-256. Then call
    `app.run` with `{"path": "workspace/gadgets/apps/hello"}`. The screen
-   should say "Hello from Muse" inside a spinner, with a count of seconds; a
+   should say "Hello from the service" inside a spinner, with a count of seconds; a
    tap or a button changes the colour.
 
 ## Where things live
@@ -2715,7 +2715,7 @@ GADGET_EXPORT(on_start) void on_start(void)
     ui_align(spinner, ALIGN_CENTER, 0, 0);
 
     int32_t title = ui_create(W_LABEL, UI_ROOT);
-    ui_set_text(title, P_TEXT, "Hello from Muse");
+    ui_set_text(title, P_TEXT, "Hello from the service");
     ui_set(title, P_TEXT_FONT, FONT_20);
     ui_set(title, P_TEXT_COLOR, 0xD8D5CC);
     ui_align(title, ALIGN_CENTER, 0, -36);

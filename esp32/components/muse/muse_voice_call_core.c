@@ -2143,14 +2143,14 @@ const char *muse_vc_end_caption(muse_vc_end_t why)
 {
     switch (why) {
     case MUSE_VC_END_LOCAL: return "CALL ENDED";
-    case MUSE_VC_END_STOP: return "MUSE ENDED THE CALL";
-    case MUSE_VC_END_REMOTE: return "MUSE ENDED THE CALL";
-    case MUSE_VC_END_REJECTED: return "MUSE DIDN'T TAKE THE CALL";
+    case MUSE_VC_END_STOP: return "SERVICE ENDED THE CALL";
+    case MUSE_VC_END_REMOTE: return "SERVICE ENDED THE CALL";
+    case MUSE_VC_END_REJECTED: return "SERVICE DIDN'T TAKE THE CALL";
     case MUSE_VC_END_FAILED: return "CALL FAILED";
-    case MUSE_VC_END_NO_ANSWER: return "MUSE DIDN'T ANSWER";
+    case MUSE_VC_END_NO_ANSWER: return "SERVICE DIDN'T ANSWER";
     case MUSE_VC_END_IDLE: return "CALL ENDED: ALL QUIET";
     case MUSE_VC_END_MAX: return "CALL TIME LIMIT";
-    case MUSE_VC_END_LOST: return "LOST CONNECTION TO MUSE";
+    case MUSE_VC_END_LOST: return "LOST CONNECTION TO SERVICE";
     default: return "";
     }
 }

@@ -22,7 +22,7 @@ package com.musegadgets.test;
  * one over the local network (protocols/VIDEO.md).
  */
 abstract class VideoLink {
-    static final String TAG = "MuseCam";
+    static final String TAG = "GadgetCam";
 
     interface Listener {
         void onStatus(String status);

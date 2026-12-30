@@ -4058,7 +4058,7 @@ bool muse_video_tick(void)
     const char *text = s_call                    ? ""   /* a call's stream ended: black, not "Starting..." */
                        : s_streaming             ? "Starting..."
                        : muse_video_has_client() ? "Waiting for the phone..."
-                                                 : "Open Muse Gadgets Test on your phone";
+                                                 : "Open Gadget Test on your phone";
     if (strcmp(lv_label_get_text(s_caption), text) != 0) {
         lv_label_set_text(s_caption, text);
     }

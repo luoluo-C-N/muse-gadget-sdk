@@ -90,8 +90,8 @@ void simg_on_ask_failed(simg_run_t *r, const char *why, int64_t now);
  * NOISE_CTRL_REQ_NO_SESSION) when it waited 10 s for the device session and
  * none opened: fails with SIMG_NOT_CONNECTED. */
 #define SIMG_CHAT_NO_SESSION (-3)
-#define SIMG_NOT_CONNECTED "Muse isn't connected yet; asked the phone to connect, press again in a few seconds " \
-                           "(the Muse app must be open on the phone)"
+#define SIMG_NOT_CONNECTED "Service isn't connected yet; asked the phone to connect, press again in a few seconds " \
+                           "(the companion app must be open on the phone)"
 void simg_on_chat_status(simg_run_t *r, int status, int64_t now);
 void simg_on_invoke(simg_run_t *r, int duration_ms, int64_t now);
 void simg_on_drawn(simg_run_t *r, bool ok, unsigned bytes, int width, int height, int scale,

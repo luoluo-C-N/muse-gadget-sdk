@@ -192,7 +192,7 @@ void muse_options_ui_tick(bool available)
             if (!status[0]) {
                 status = s_view->status == MUSE_OPTIONS_SELECTED ? "Answer selected"
                          : s_view->status == MUSE_OPTIONS_QUEUED || s_view->status == MUSE_OPTIONS_SENDING ? "Sending answer..."
-                         : s_view->status == MUSE_OPTIONS_READY ? "" : "Continue in the Muse app";
+                         : s_view->status == MUSE_OPTIONS_READY ? "" : "Continue in the companion app";
             }
             if (status[0]) label(s_panel, status);
             lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
